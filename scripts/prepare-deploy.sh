@@ -53,7 +53,7 @@ if ! command -v openssl >/dev/null 2>&1; then
   exit 1
 fi
 
-if ! mkdir -p -- "$OUTPUT_DIR"; then
+if ! mkdir -p -- "$OUTPUT_DIR" "$OUTPUT_DIR/postgres-data" "$OUTPUT_DIR/backend-uploads"; then
   echo "error: cannot create output directory: $OUTPUT_DIR" >&2
   exit 1
 fi
@@ -96,6 +96,7 @@ echo "Deployment files written to: $OUTPUT_DIR"
 echo "  - Containerfile"
 echo "  - docker-compose.yml"
 echo "  - .env (mode 600; POSTGRES_PASSWORD and VOICE_CONTROL_TOKEN generated)"
+echo "  - postgres-data/ and backend-uploads/ (bind-mounted beside the compose file)"
 echo
 echo "Review $OUTPUT_DIR/.env (set VOICE_PUBLIC_HOST, TRUSTED_PROXIES,"
 echo "and optionally SERVER_PASSWORD) before starting the stack."

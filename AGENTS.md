@@ -107,7 +107,7 @@ Maintain `Containerfile` and `docker-compose.yml` from M0. Any change to server 
 - Pin base and PostgreSQL images by digest. They need approval like any dependency.
 - Build with `cargo build --locked` and `npm ci --ignore-scripts`. Server images must not need Tauri or audio libraries. Cargo and npm still need every workspace member's manifest.
 - Compose publishes only the HTTPS port and the voice port (`40000:40000/udp`). PostgreSQL and the voice control port are not published.
-- Persistent volumes for the database and uploads. Health checks and restart policies on each service.
+- Bind-mounted host directories beside the compose file for the database and uploads. Health checks and restart policies on each service.
 - Docker networking can hide Caddy's address behind a gateway address. Test `TRUSTED_PROXIES` in Compose and document what to set. Never trust a broad range by default.
 - No Caddy service in Compose; the operator runs it.
 
