@@ -25,11 +25,8 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      HTTPS_PORT: ${HTTPS_PORT:-8443}
+      HTTP_PORT: ${HTTP_PORT:-8443}
       DATA_DIR: /data
-      CERT_NAMES: ${CERT_NAMES:-localhost,127.0.0.1}
-      TLS_CERT_PATH: ${TLS_CERT_PATH:-}
-      TLS_KEY_PATH: ${TLS_KEY_PATH:-}
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
       SERVER_PASSWORD: ${SERVER_PASSWORD:-}
       MAX_UPLOAD_SIZE: ${MAX_UPLOAD_SIZE:-268435456}
@@ -41,17 +38,16 @@ services:
       VOICE_CONTROL_TOKEN: ${VOICE_CONTROL_TOKEN:?set VOICE_CONTROL_TOKEN in .env}
       VOICE_WSS_GRACE_MS: ${VOICE_WSS_GRACE_MS:-30000}
     ports:
-      - "${HTTPS_PORT:-8443}:${HTTPS_PORT:-8443}"
+      - "${HTTP_PORT:-8443}:${HTTP_PORT:-8443}"
     volumes:
       - backend-uploads:/data/uploads
-      - backend-cert:/data/cert
     healthcheck:
       test:
         [
           "CMD",
           "node",
           "-e",
-          "const https=require('node:https');const r=https.get({host:'127.0.0.1',port:process.env.HTTPS_PORT||'8443',path:'/healthz',rejectUnauthorized:false},res=>process.exit(res.statusCode===200?0:1));r.on('error',()=>process.exit(1));",
+          "const http=require('node:http');const r=http.get({host:'127.0.0.1',port:process.env.HTTP_PORT||'8443',path:'/healthz'},res=>process.exit(res.statusCode===200?0:1));r.on('error',()=>process.exit(1));",
         ]
       interval: 5s
       timeout: 5s
@@ -85,4 +81,3 @@ services:
 volumes:
   postgres-data:
   backend-uploads:
-  backend-cert:

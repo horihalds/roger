@@ -51,28 +51,30 @@ Keep the voice engine free of desktop and UI assumptions so Android remains poss
 Rules:
 - All audio capture, processing and playback happens in Rust. Do not use WebRTC or Web Audio in the webview. Audio samples never cross Tauri IPC; only commands, state and throttled level/speaking events do.
 - The voice server only forwards. It never decodes or mixes. Clients mix.
-- The backend's HTTPS port (default 8443) is for Caddy and trusted networks. The voice UDP port (default 40000) is reached by clients directly, because Caddy does not carry it. PostgreSQL and the voice control channel stay private. Ports are configurable.
+- The backend listens on plain HTTP (default port 8443) on a private network; the reverse proxy terminates HTTPS/WSS for clients. Do not expose the backend HTTP port directly to untrusted networks. The voice UDP port (default 40000) is reached by clients directly, because Caddy does not carry it. PostgreSQL and the voice control channel stay private. Ports are configurable.
 - The backend is the source of truth for who may be in voice. It controls the voice server over a private, authenticated channel.
 
 ### TLS and trusted proxy
 
-- The backend serves HTTPS and WSS only, with no plain HTTP listener.
-- On first start, if no certificate is configured, generate a self-signed one and keep it in the data directory. Node cannot create X.509 certificates by itself, so use the system `openssl` through `execFile` (no shell) rather than adding a package.
-- Certificate names (hostnames and IPs) are configurable. The private key is readable only by the service user. Never overwrite an existing certificate. Log its SHA-256 fingerprint. Operators can supply their own certificate and key.
-- `TRUSTED_PROXIES`: list of IPs or CIDRs, empty by default. Read `X-Forwarded-For`, `-Proto` and `-Host` only when the connecting peer is in the list; otherwise ignore them. In a proxy chain, take the rightmost address that is not trusted. Use `node:net` `BlockList`. Rate limits and logs use the resolved address.
-- Do not depend on the `Host` header: Caddy 2.11+ rewrites it to the upstream address for HTTPS upstreams.
-- Clients normally connect through Caddy. A direct connection works only if the certificate is installed in the client's OS trust store. Document both, and test on Linux and Windows.
+- The backend serves plain HTTP/WS only and generates no certificates. The
+  operator's reverse proxy (Caddy) terminates HTTPS/WSS publicly and proxies to
+  the backend over the private network. Keep the backend HTTP port private.
+- `TRUSTED_PROXIES`: list of IPs or CIDRs, empty by default. Read
+  `X-Forwarded-For`, `-Proto` and `-Host` only when the connecting peer is in
+  the list; otherwise ignore them. In a proxy chain, take the rightmost address
+  that is not trusted. Use `node:net` `BlockList`. Rate limits and logs use the
+  resolved address.
+- Do not depend on the `Host` header: Caddy 2.11+ rewrites it to the upstream
+  address for HTTPS upstreams.
+- Clients connect through the reverse proxy using operator-trusted HTTPS
+  certificates. The desktop client must never disable TLS certificate
+  verification.
 
 Put this example in the deployment docs:
 
 ```
 chat.example.com {
-    reverse_proxy https://10.0.0.5:8443 {
-        transport http {
-            # copy of the server's certificate; its names must include 10.0.0.5
-            tls_trust_pool file /etc/caddy/roger.crt
-        }
-    }
+    reverse_proxy 10.0.0.5:8443
 }
 ```
 
@@ -101,12 +103,11 @@ reference/mumble/      Read-only reference
 Maintain `Containerfile` and `docker-compose.yml` from M0. Any change to server build steps, settings, ports or storage updates them and `.env.example` in the same change.
 
 - One multi-stage `Containerfile` with a target for each server process. Compose must name it (`build.dockerfile: Containerfile`). It should also build with Podman.
-- Runtime images run as non-root and contain no build tools. The backend image needs `openssl`.
+- Runtime images run as non-root and contain no build tools.
 - Pin base and PostgreSQL images by digest. They need approval like any dependency.
 - Build with `cargo build --locked` and `npm ci --ignore-scripts`. Server images must not need Tauri or audio libraries. Cargo and npm still need every workspace member's manifest.
 - Compose publishes only the HTTPS port and the voice port (`40000:40000/udp`). PostgreSQL and the voice control port are not published.
-- Persistent volumes for the database, uploads and certificate. Health checks and restart policies on each service.
-- Set certificate names explicitly; a container's hostname is not the server's address.
+- Persistent volumes for the database and uploads. Health checks and restart policies on each service.
 - Docker networking can hide Caddy's address behind a gateway address. Test `TRUSTED_PROXIES` in Compose and document what to set. Never trust a broad range by default.
 - No Caddy service in Compose; the operator runs it.
 
@@ -185,7 +186,7 @@ The jitter buffer, mixer and protocol are written in-house.
 - Strict CSP. Minimal Tauri capabilities. No remote scripts or remote pages in the webview.
 - Render user content as text. No `dangerouslySetInnerHTML`. Validate link schemes and open links in the system browser.
 - Validate all IPC arguments in Rust.
-- Never disable TLS certificate verification, including for the self-signed certificate.
+- Never disable TLS certificate verification. The backend itself speaks plain HTTP behind the reverse proxy; TLS is terminated by the proxy.
 - Never log tokens, keys, passwords or message contents.
 
 ## 9. Dependencies

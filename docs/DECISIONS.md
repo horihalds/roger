@@ -408,3 +408,16 @@ Applied to `docs/VOICE_PROTOCOL.md` after user review:
   local author `horihalds <328070836+horihalds@users.noreply.github.com>` and
   remote `git@github.com-horihalds:horihalds/roger.git` (initial commit on
   `main`; not pushed).
+
+
+## M4 follow-up (2026-12-30): backend moved behind HTTP reverse proxy
+
+Per user direction, the backend now listens on plain HTTP (default port 8443,
+`HTTP_PORT`) and performs no TLS/certificate generation. The operator's reverse
+proxy (Caddy) terminates HTTPS/WSS for clients. Removed backend TLS config
+(`HTTPS_PORT`, `CERT_NAMES`, `TLS_CERT_PATH`, `TLS_KEY_PATH`) and certificate
+volume/openssl runtime dependency; healthcheck/test helpers now use HTTP.
+Kept TLS verification in the desktop client, which should connect to the
+reverse proxy's HTTPS/WSS endpoint. `AGENTS.md`, `.env.example`, Compose,
+Containerfile, deployment/API docs and tests updated. Security note: the backend
+HTTP port must remain on a private network/firewalled to the proxy only.

@@ -13,7 +13,7 @@ Implemented the desktop app and supporting backend/engine changes:
 ### M4 verification so far (2026-12-30)
 - `npm ci --ignore-scripts` (workspace) — pass, 0 vulnerabilities.
 - `npm run typecheck` (server + desktop tsconfigs) — pass.
-- `npm test` — 31 tests pass (desktop pure tests + backend CORS + full M3 suite + Rust control interop).
+- `npm test` — 29 tests pass after the follow-up HTTP-backend change (TLS-specific config/helpers removed; desktop pure tests + backend CORS + full M3 suite + Rust control interop).
 - `npm run build --workspace @roger/desktop` — pass (Vite production build, 254 KB JS/7 KB CSS).
 - `cargo fmt --all --check` — pass after formatting.
 - `cargo clippy --all-targets --all-features --locked --offline -- -D warnings` — pass (includes desktop + voice-engine session).
@@ -133,3 +133,5 @@ Implemented and tested the parts of M2 that need no new dependencies:
 
 ### M0 history (complete)
 - Scaffold, TLS-only backend placeholder, voice-server placeholder, compose/Containerfile, CI, docs, M0 npm deps, pinned base image digests, protocol approved.
+
+- Follow-up (2026-12-30): backend switched to plain HTTP behind the reverse proxy per user instruction; `npm run typecheck`, `npm test` (29 tests), and `podman-compose config` re-checked; TLS config/certificate generation removed from backend, compose status/docs updated.

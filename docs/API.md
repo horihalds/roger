@@ -1,6 +1,8 @@
 # Backend HTTP and WebSocket API — v1
 
-All endpoints are HTTPS/WSS only. JSON bodies are UTF-8 with
+The backend serves HTTP/WS on a private port; operators must put an HTTPS/WSS
+reverse proxy (Caddy) in front and never expose the backend HTTP port to
+untrusted networks. JSON bodies are UTF-8 with
 `Content-Type: application/json`. IDs (`user`, `channel`, `message`, invite)
 are decimal strings; `streamId` is also a decimal string because it is a u64.
 All responses set `X-Content-Type-Options: nosniff` and `Cache-Control:

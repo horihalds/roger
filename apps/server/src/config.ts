@@ -4,12 +4,8 @@ import path from "node:path";
 import { parseTrustedProxies } from "./trusted-proxy.ts";
 
 export type ServerConfig = {
-  httpsPort: number;
+  httpPort: number;
   dataDir: string;
-  certNames: string[];
-  certPath: string;
-  keyPath: string;
-  customTls: boolean;
   databaseUrl: string;
   serverPassword: string | null;
   trustedProxies: string[];
@@ -63,6 +59,15 @@ export function parseNonNegativeInt(
   return value;
 }
 
+export function parseTrustedProxyList(raw: string | undefined): string[] {
+  if (raw === undefined) return [];
+  const entries = raw
+    .split(",")
+    .map((entry) => entry.trim())
+    .filter((entry) => entry.length > 0);
+  return [...parseTrustedProxies(entries).entries];
+}
+
 function validHostname(name: string): boolean {
   if (name.length === 0 || name.length > 253) return false;
   const labels = name.split(".");
@@ -72,32 +77,6 @@ function validHostname(name: string): boolean {
       label.length <= 63 &&
       /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(label),
   );
-}
-
-export function parseCertNames(raw: string | undefined): string[] {
-  const source = raw ?? "localhost,127.0.0.1";
-  const names = source
-    .split(",")
-    .map((name) => name.trim())
-    .filter((name) => name.length > 0);
-  if (names.length === 0) {
-    throw new Error("CERT_NAMES must contain at least one hostname or IP");
-  }
-  for (const name of names) {
-    if (isIP(name) === 0 && !validHostname(name)) {
-      throw new Error(`CERT_NAMES contains an invalid hostname or IP: ${name}`);
-    }
-  }
-  return [...new Set(names)];
-}
-
-export function parseTrustedProxyList(raw: string | undefined): string[] {
-  if (raw === undefined) return [];
-  const entries = raw
-    .split(",")
-    .map((entry) => entry.trim())
-    .filter((entry) => entry.length > 0);
-  return [...parseTrustedProxies(entries).entries];
 }
 
 export function parseHostSetting(
@@ -152,22 +131,12 @@ export function loadDatabaseUrl(env: Env): string {
 }
 
 export function loadConfig(env: Env): ServerConfig {
-  const httpsPort = parsePort(
-    envValue(env, "HTTPS_PORT"),
-    "HTTPS_PORT",
+  const httpPort = parsePort(
+    envValue(env, "HTTP_PORT"),
+    "HTTP_PORT",
     8443,
   );
   const dataDir = path.resolve(envValue(env, "DATA_DIR") ?? "/data");
-  const certNames = parseCertNames(envValue(env, "CERT_NAMES"));
-  const defaultCertDir = path.join(dataDir, "cert");
-  const configuredCertPath = envValue(env, "TLS_CERT_PATH");
-  const configuredKeyPath = envValue(env, "TLS_KEY_PATH");
-
-  if ((configuredCertPath === undefined) !== (configuredKeyPath === undefined)) {
-    throw new Error(
-      "TLS_CERT_PATH and TLS_KEY_PATH must both be set, or both be unset",
-    );
-  }
 
   const serverPasswordRaw = env.SERVER_PASSWORD;
   let serverPassword: string | null = null;
@@ -178,14 +147,9 @@ export function loadConfig(env: Env): ServerConfig {
     serverPassword = serverPasswordRaw;
   }
 
-  const customTls = configuredCertPath !== undefined;
   return {
-    httpsPort,
+    httpPort,
     dataDir,
-    certNames,
-    certPath: configuredCertPath ?? path.join(defaultCertDir, "server.crt"),
-    keyPath: configuredKeyPath ?? path.join(defaultCertDir, "server.key"),
-    customTls,
     databaseUrl: parseDatabaseUrl(envValue(env, "DATABASE_URL")),
     serverPassword,
     trustedProxies: parseTrustedProxyList(envValue(env, "TRUSTED_PROXIES")),

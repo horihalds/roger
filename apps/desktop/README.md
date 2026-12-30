@@ -62,9 +62,10 @@ updated when bumping the version.
   links are rendered as text plus http/https anchors; opening uses a direct OS
   opener command (`xdg-open`, `rundll32 url.dll,FileProtocolHandler`, or `open`)
   with scheme/character validation and no opener plugin dependency.
-- **TLS**: the webview uses the OS trust store; certificate verification is never
-  disabled. Operators using direct connections (not Caddy) must install the
-  server certificate in the OS trust store.
+- **TLS**: the client connects via the operator's HTTPS/WSS reverse proxy and
+  uses the OS trust store; certificate verification is never disabled. The
+  backend itself speaks plain HTTP behind the reverse proxy and must not be
+  exposed directly.
 - **CORS**: the backend allows only exact Tauri/dev origins (`tauri://localhost`,
   `http://tauri.localhost`, `https://tauri.localhost`,
   `http://localhost:5173`, `http://127.0.0.1:5173`) without wildcard or

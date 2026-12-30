@@ -109,15 +109,15 @@ interop test (build `target/debug/voice-server` first or set
 
 1. On a host with a working Podman/Docker daemon, copy `.env.example` to `.env`,
    set `POSTGRES_PASSWORD`, a fresh `VOICE_CONTROL_TOKEN` (`openssl rand -hex 64`),
-   `CERT_NAMES` including the backend/LAN address, optional `SERVER_PASSWORD`,
-   and `TRUSTED_PROXIES` to only the Caddy address/CIDR seen by the backend.
+   optional `SERVER_PASSWORD`, and `TRUSTED_PROXIES` to only the Caddy
+   address/CIDR seen by the backend.
 2. Run `podman compose build && podman compose up -d --wait` and check
-   `curl -k https://127.0.0.1:8443/healthz`. Create the first admin with the
-   `admin-cli` command in `docs/DEPLOYMENT.md`.
-3. Through Caddy (`chat.example.com`), verify login/invite/registration and a
-   WSS connection using the client/API. Verify a direct client with the server
-   certificate installed in the OS trust store on Linux and Windows (Windows
-   untested here).
+   `curl http://127.0.0.1:8443/healthz` from a trusted local/private network.
+   Create the first admin with the `admin-cli` command in `docs/DEPLOYMENT.md`.
+3. Put Caddy in front of the backend as shown in `docs/DEPLOYMENT.md` and verify
+   login/invite/registration and a WSS connection through Caddy
+   (`chat.example.com`) using the client/API. Confirm the backend HTTP port is
+   not reachable from untrusted networks.
 4. From an untrusted client, send spoofed `X-Forwarded-For` headers and confirm
    rate limiting is not bypassed; from behind Caddy confirm the resolved client
    address is used. Check logs contain no tokens, keys, passwords, or message
@@ -168,9 +168,8 @@ the Tauri tree is awaiting explicit exemption approval; see
 
 ### Human checklist (Linux and Windows desktops)
 
-1. Deploy/start the backend (and voice server) per `docs/DEPLOYMENT.md`; if using
-   a direct connection, install the backend certificate in the OS trust store
-   (Caddy's certificate is normally trusted already). Create the first admin via
+1. Deploy/start the backend behind Caddy per `docs/DEPLOYMENT.md`; the desktop
+   client connects to Caddy's HTTPS/WSS URL. Create the first admin via
    `admin-cli` using that admin's desktop public key.
 2. Build/run the desktop app:
    - Linux: `npm run tauri --workspace @roger/desktop -- dev` (or release build).

@@ -1,16 +1,15 @@
+import http from "node:http";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
 import { loadConfig } from "./config.ts";
 import { startBackend } from "./server.ts";
-import { ensureCertificate } from "./tls.ts";
 
 async function main(): Promise<void> {
   const config = loadConfig(process.env);
   await fs.mkdir(path.join(config.dataDir, "uploads"), { recursive: true });
-  const tls = await ensureCertificate(config);
-  const backend = await startBackend(config, { tls });
-  console.log(`backend: listening on https://0.0.0.0:${backend.httpsPort}`);
+  const backend = await startBackend(config);
+  console.log(`backend: listening on http://0.0.0.0:${backend.httpPort} (HTTP only; terminate TLS at the reverse proxy)`);
 
   let shuttingDown = false;
   const shutdown = (): void => {

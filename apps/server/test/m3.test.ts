@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { promises as fs } from "node:fs";
 import { after, before, test } from "node:test";
 import { Client } from "pg";
 
@@ -13,14 +12,12 @@ import {
 } from "../../../packages/protocol/src/index.ts";
 import type { ServerConfig } from "../src/config.ts";
 import { startBackend, type RunningBackend } from "../src/server.ts";
-import type { TlsMaterial } from "../src/tls.ts";
 import {
   TEST_CONTROL_TOKEN,
   WsTestClient,
   buildTestConfig,
-  createTestTls,
   generateIdentity,
-  httpsRequest,
+  httpRequest,
   loginThroughApi,
   registerThroughApi,
   runAdminCli,
@@ -30,24 +27,15 @@ import {
   waitFor,
   type MockControlServer,
   type PostgresCluster,
-  type TestTls,
 } from "./helpers.ts";
 
 let cluster: PostgresCluster;
-let testTls: TestTls;
-let tlsMaterial: TlsMaterial;
 
 before(async () => {
   cluster = await startTempPostgres();
-  testTls = await createTestTls();
-  tlsMaterial = {
-    key: await fs.readFile(testTls.keyPath),
-    cert: await fs.readFile(testTls.certPath),
-  };
 });
 
 after(async () => {
-  await testTls.cleanup();
   await cluster.stop();
 });
 
@@ -79,7 +67,7 @@ async function withApp(options: AppOptions, fn: (env: AppEnv) => Promise<void>):
   let backend: RunningBackend | null = null;
   const clients: WsTestClient[] = [];
   try {
-    const config = buildTestConfig(db.url, testTls, {
+    const config = buildTestConfig(db.url, {
       VOICE_CONTROL_HOST: "127.0.0.1",
       VOICE_CONTROL_PORT: String(mock.port),
       VOICE_WSS_GRACE_MS: options.graceMs ?? "200",
@@ -87,7 +75,6 @@ async function withApp(options: AppOptions, fn: (env: AppEnv) => Promise<void>):
     });
     const admin = options.noSeed ? null : await seedAdmin(db.url);
     backend = await startBackend(config, {
-      tls: tlsMaterial,
       controlOverrides: {
         reconnectDelayMs: 40,
         ...(options.controlOverrides ?? {}),
@@ -96,7 +83,7 @@ async function withApp(options: AppOptions, fn: (env: AppEnv) => Promise<void>):
     });
     await mock.waitForActive();
     await fn({
-      port: backend.httpsPort,
+      port: backend.httpPort,
       backend,
       mock,
       dbUrl: db.url,
@@ -124,7 +111,7 @@ async function login(port: number, identity: ReturnType<typeof generateIdentity>
 }
 
 async function createInviteToken(port: number, adminToken: string): Promise<string> {
-  const response = await httpsRequest(port, "POST", "/api/v1/invites", {
+  const response = await httpRequest(port, "POST", "/api/v1/invites", {
     token: adminToken,
     body: {},
   });
@@ -174,7 +161,7 @@ test("admin CLI creates first admin; Ed25519 login, challenge replay, and logout
     assert.equal(duplicate.code, 1);
     assert.match(duplicate.stderr, /already registered/);
 
-    const health = await httpsRequest(env.port, "GET", "/healthz");
+    const health = await httpRequest(env.port, "GET", "/healthz");
     assert.equal(health.status, 200);
     assert.deepEqual(health.body, {
       ok: true,
@@ -182,7 +169,7 @@ test("admin CLI creates first admin; Ed25519 login, challenge replay, and logout
       voiceProtocolVersion: VOICE_PROTOCOL_VERSION,
     });
 
-    const challengeResponse = await httpsRequest(
+    const challengeResponse = await httpRequest(
       env.port,
       "POST",
       "/api/v1/auth/login/challenge",
@@ -194,7 +181,7 @@ test("admin CLI creates first admin; Ed25519 login, challenge replay, and logout
       challenge: string;
     };
     const other = generateIdentity();
-    const badSignature = await httpsRequest(env.port, "POST", "/api/v1/auth/login", {
+    const badSignature = await httpRequest(env.port, "POST", "/api/v1/auth/login", {
       body: {
         challengeId: challenge.challengeId,
         signature: other.signLogin(challenge.challenge),
@@ -202,7 +189,7 @@ test("admin CLI creates first admin; Ed25519 login, challenge replay, and logout
     });
     assert.equal(badSignature.status, 401);
     assert.equal((badSignature.body as { error: { code: string } }).error.code, "unauthorized");
-    const replayed = await httpsRequest(env.port, "POST", "/api/v1/auth/login", {
+    const replayed = await httpRequest(env.port, "POST", "/api/v1/auth/login", {
       body: {
         challengeId: challenge.challengeId,
         signature: adminIdentity.signLogin(challenge.challenge),
@@ -217,17 +204,17 @@ test("admin CLI creates first admin; Ed25519 login, challenge replay, and logout
     const auth = await login(env.port, adminIdentity);
     assert.equal(auth.user.name, "admin");
     assert.equal(auth.user.role, "admin");
-    const me = await httpsRequest(env.port, "GET", "/api/v1/me", {
+    const me = await httpRequest(env.port, "GET", "/api/v1/me", {
       token: auth.token,
     });
     assert.equal(me.status, 200);
     assert.equal((me.body as { user: { id: string } }).user.id, auth.user.id);
 
-    const logout = await httpsRequest(env.port, "POST", "/api/v1/auth/logout", {
+    const logout = await httpRequest(env.port, "POST", "/api/v1/auth/logout", {
       token: auth.token,
     });
     assert.equal(logout.status, 200);
-    const afterLogout = await httpsRequest(env.port, "GET", "/api/v1/me", {
+    const afterLogout = await httpRequest(env.port, "GET", "/api/v1/me", {
       token: auth.token,
     });
     assert.equal(afterLogout.status, 401);
@@ -281,7 +268,7 @@ test("invite registration is one-name-per-identity and stores hashed secrets", a
     assert.ok(env.admin);
     const adminAuth = await login(env.port, env.admin.identity);
     const aliceIdentity = generateIdentity();
-    const inviteResponse = await httpsRequest(env.port, "POST", "/api/v1/invites", {
+    const inviteResponse = await httpRequest(env.port, "POST", "/api/v1/invites", {
       token: adminAuth.token,
       body: { expiresInSeconds: 3600 },
     });
@@ -290,7 +277,7 @@ test("invite registration is one-name-per-identity and stores hashed secrets", a
     assert.match(invite.token, /^[A-Za-z0-9_-]{43}$/);
     assert.ok(!Number.isNaN(Date.parse(invite.expiresAt)));
 
-    const badChallengeResponse = await httpsRequest(
+    const badChallengeResponse = await httpRequest(
       env.port,
       "POST",
       "/api/v1/auth/register/challenge",
@@ -302,7 +289,7 @@ test("invite registration is one-name-per-identity and stores hashed secrets", a
       challenge: string;
     };
     const otherSigner = generateIdentity();
-    const badSignatureResponse = await httpsRequest(
+    const badSignatureResponse = await httpRequest(
       env.port,
       "POST",
       "/api/v1/auth/register",
@@ -315,7 +302,7 @@ test("invite registration is one-name-per-identity and stores hashed secrets", a
       },
     );
     assert.equal(badSignatureResponse.status, 401);
-    const consumedChallenge = await httpsRequest(
+    const consumedChallenge = await httpRequest(
       env.port,
       "POST",
       "/api/v1/auth/register",
@@ -419,7 +406,7 @@ test("invite registration is one-name-per-identity and stores hashed secrets", a
         Buffer.from(aliceIdentity.publicKeyHex, "hex"),
       );
 
-      const memberInvite = await httpsRequest(env.port, "POST", "/api/v1/invites", {
+      const memberInvite = await httpRequest(env.port, "POST", "/api/v1/invites", {
         token: aliceAuth.token,
         body: {},
       });
@@ -429,7 +416,7 @@ test("invite registration is one-name-per-identity and stores hashed secrets", a
         "UPDATE sessions SET expires_at = now() - interval '1 second' WHERE user_id = $1",
         [aliceAuth.user.id],
       );
-      const expiredMe = await httpsRequest(env.port, "GET", "/api/v1/me", {
+      const expiredMe = await httpRequest(env.port, "GET", "/api/v1/me", {
         token: aliceAuth.token,
       });
       assert.equal(expiredMe.status, 401);
@@ -441,7 +428,7 @@ test("invite registration is one-name-per-identity and stores hashed secrets", a
 
 test("CORS allows only exact Tauri and dev origins without wildcard or credentials", async () => {
   await withApp({}, async (env) => {
-    const allowed = await httpsRequest(env.port, "GET", "/healthz", {
+    const allowed = await httpRequest(env.port, "GET", "/healthz", {
       headers: { origin: "tauri://localhost" },
     });
     assert.equal(allowed.status, 200);
@@ -449,7 +436,7 @@ test("CORS allows only exact Tauri and dev origins without wildcard or credentia
     assert.match(String(allowed.headers.vary), /Origin/);
     assert.equal(allowed.headers["access-control-allow-credentials"], undefined);
 
-    const preflight = await httpsRequest(env.port, "OPTIONS", "/api/v1/channels", {
+    const preflight = await httpRequest(env.port, "OPTIONS", "/api/v1/channels", {
       headers: {
         origin: "http://tauri.localhost",
         "access-control-request-method": "POST",
@@ -470,16 +457,16 @@ test("CORS allows only exact Tauri and dev origins without wildcard or credentia
       /authorization/,
     );
 
-    const dev = await httpsRequest(env.port, "GET", "/healthz", {
+    const dev = await httpRequest(env.port, "GET", "/healthz", {
       headers: { origin: "http://localhost:5173" },
     });
     assert.equal(dev.headers["access-control-allow-origin"], "http://localhost:5173");
 
-    const denied = await httpsRequest(env.port, "GET", "/healthz", {
+    const denied = await httpRequest(env.port, "GET", "/healthz", {
       headers: { origin: "https://evil.example" },
     });
     assert.equal(denied.headers["access-control-allow-origin"], undefined);
-    const deniedPreflight = await httpsRequest(env.port, "OPTIONS", "/api/v1/channels", {
+    const deniedPreflight = await httpRequest(env.port, "OPTIONS", "/api/v1/channels", {
       headers: {
         origin: "https://evil.example",
         "access-control-request-method": "POST",
@@ -495,13 +482,13 @@ test("trusted proxy resolution and rate limits reject spoofed forwarding headers
     const identity = generateIdentity();
     const ip = "203.0.113.50";
     for (let i = 0; i < 20; i += 1) {
-      const response = await httpsRequest(env.port, "POST", "/api/v1/auth/login/challenge", {
+      const response = await httpRequest(env.port, "POST", "/api/v1/auth/login/challenge", {
         body: { publicKey: identity.publicKeyHex },
         headers: { "x-forwarded-for": ip },
       });
       assert.equal(response.status, 200);
     }
-    const limited = await httpsRequest(env.port, "POST", "/api/v1/auth/login/challenge", {
+    const limited = await httpRequest(env.port, "POST", "/api/v1/auth/login/challenge", {
       body: { publicKey: identity.publicKeyHex },
       headers: { "x-forwarded-for": ip },
     });
@@ -509,13 +496,13 @@ test("trusted proxy resolution and rate limits reject spoofed forwarding headers
     assert.equal((limited.body as { error: { code: string } }).error.code, "rate_limited");
     assert.ok(limited.headers["retry-after"]);
 
-    const spoofedLeft = await httpsRequest(env.port, "POST", "/api/v1/auth/login/challenge", {
+    const spoofedLeft = await httpRequest(env.port, "POST", "/api/v1/auth/login/challenge", {
       body: { publicKey: identity.publicKeyHex },
       headers: { "x-forwarded-for": `198.51.100.9, ${ip}, 127.0.0.1` },
     });
     assert.equal(spoofedLeft.status, 429);
 
-    const otherClient = await httpsRequest(env.port, "POST", "/api/v1/auth/login/challenge", {
+    const otherClient = await httpRequest(env.port, "POST", "/api/v1/auth/login/challenge", {
       body: { publicKey: identity.publicKeyHex },
       headers: { "x-forwarded-for": "198.51.100.9, 203.0.113.51, 127.0.0.1" },
     });
@@ -527,13 +514,13 @@ test("trusted proxy resolution and rate limits reject spoofed forwarding headers
       signature: "0".repeat(128),
     };
     for (let i = 0; i < 30; i += 1) {
-      const response = await httpsRequest(env.port, "POST", "/api/v1/auth/register", {
+      const response = await httpRequest(env.port, "POST", "/api/v1/auth/register", {
         body: registerBody,
         headers: { "x-forwarded-for": "203.0.113.60" },
       });
       assert.equal(response.status, 401);
     }
-    const registerLimited = await httpsRequest(env.port, "POST", "/api/v1/auth/register", {
+    const registerLimited = await httpRequest(env.port, "POST", "/api/v1/auth/register", {
       body: registerBody,
       headers: { "x-forwarded-for": "203.0.113.60" },
     });
@@ -543,13 +530,13 @@ test("trusted proxy resolution and rate limits reject spoofed forwarding headers
   await withApp({ env: { TRUSTED_PROXIES: "" } }, async (env) => {
     const identity = generateIdentity();
     for (let i = 0; i < 20; i += 1) {
-      const response = await httpsRequest(env.port, "POST", "/api/v1/auth/login/challenge", {
+      const response = await httpRequest(env.port, "POST", "/api/v1/auth/login/challenge", {
         body: { publicKey: identity.publicKeyHex },
         headers: { "x-forwarded-for": `198.51.100.${i + 1}` },
       });
       assert.equal(response.status, 200);
     }
-    const limited = await httpsRequest(env.port, "POST", "/api/v1/auth/login/challenge", {
+    const limited = await httpRequest(env.port, "POST", "/api/v1/auth/login/challenge", {
       body: { publicKey: identity.publicKeyHex },
       headers: { "x-forwarded-for": "203.0.113.200" },
     });
@@ -564,13 +551,13 @@ test("channels and messages enforce permissions, idempotency, history pagination
     const member = await createMember(env.port, adminAuth.token, "member1");
     const memberAuth = member.auth;
 
-    const memberCreate = await httpsRequest(env.port, "POST", "/api/v1/channels", {
+    const memberCreate = await httpRequest(env.port, "POST", "/api/v1/channels", {
       token: memberAuth.token,
       body: { name: "nope" },
     });
     assert.equal(memberCreate.status, 403);
 
-    const createResponse = await httpsRequest(env.port, "POST", "/api/v1/channels", {
+    const createResponse = await httpRequest(env.port, "POST", "/api/v1/channels", {
       token: adminAuth.token,
       body: { name: "general" },
     });
@@ -578,7 +565,7 @@ test("channels and messages enforce permissions, idempotency, history pagination
     const general = (createResponse.body as { channel: { id: string; name: string } }).channel;
     assert.equal(general.name, "general");
 
-    const duplicateChannel = await httpsRequest(env.port, "POST", "/api/v1/channels", {
+    const duplicateChannel = await httpRequest(env.port, "POST", "/api/v1/channels", {
       token: adminAuth.token,
       body: { name: "GENERAL" },
     });
@@ -626,7 +613,7 @@ test("channels and messages enforce permissions, idempotency, history pagination
     assert.equal(ack2.message.id, ack1.message.id);
     assert.equal(ack2.message.content, ack1.message.content);
 
-    const httpDuplicate = await httpsRequest(
+    const httpDuplicate = await httpRequest(
       env.port,
       "POST",
       `/api/v1/channels/${general.id}/messages`,
@@ -639,7 +626,7 @@ test("channels and messages enforce permissions, idempotency, history pagination
     assert.equal((httpDuplicate.body as { duplicate: boolean }).duplicate, true);
     assert.equal((httpDuplicate.body as { message: Message }).message.id, ack1.message.id);
 
-    const adminMessage = await httpsRequest(
+    const adminMessage = await httpRequest(
       env.port,
       "POST",
       `/api/v1/channels/${general.id}/messages`,
@@ -653,7 +640,7 @@ test("channels and messages enforce permissions, idempotency, history pagination
     await memberWs.waitForEvent("message_created", (m) => m.message.id === adminMessageId,
     );
 
-    const pagingResponse = await httpsRequest(env.port, "POST", "/api/v1/channels", {
+    const pagingResponse = await httpRequest(env.port, "POST", "/api/v1/channels", {
       token: adminAuth.token,
       body: { name: "paging" },
     });
@@ -661,7 +648,7 @@ test("channels and messages enforce permissions, idempotency, history pagination
     const paging = (pagingResponse.body as { channel: { id: string } }).channel;
     const ids: string[] = [];
     for (let i = 1; i <= 5; i += 1) {
-      const response = await httpsRequest(
+      const response = await httpRequest(
         env.port,
         "POST",
         `/api/v1/channels/${paging.id}/messages`,
@@ -673,7 +660,7 @@ test("channels and messages enforce permissions, idempotency, history pagination
       assert.equal(response.status, 201);
       ids.push((response.body as { message: Message }).message.id);
     }
-    const latest = await httpsRequest(
+    const latest = await httpRequest(
       env.port,
       "GET",
       `/api/v1/channels/${paging.id}/messages?limit=2`,
@@ -684,7 +671,7 @@ test("channels and messages enforce permissions, idempotency, history pagination
       (latest.body as { messages: Message[] }).messages.map((m) => m.content),
       ["message 4", "message 5"],
     );
-    const before = await httpsRequest(
+    const before = await httpRequest(
       env.port,
       "GET",
       `/api/v1/channels/${paging.id}/messages?before=${ids[3]}&limit=2`,
@@ -694,7 +681,7 @@ test("channels and messages enforce permissions, idempotency, history pagination
       (before.body as { messages: Message[] }).messages.map((m) => m.content),
       ["message 2", "message 3"],
     );
-    const after = await httpsRequest(
+    const after = await httpRequest(
       env.port,
       "GET",
       `/api/v1/channels/${paging.id}/messages?after=${ids[2]}&limit=10`,
@@ -704,21 +691,21 @@ test("channels and messages enforce permissions, idempotency, history pagination
       (after.body as { messages: Message[] }).messages.map((m) => m.content),
       ["message 4", "message 5"],
     );
-    const badQuery = await httpsRequest(
+    const badQuery = await httpRequest(
       env.port,
       "GET",
       `/api/v1/channels/${paging.id}/messages?before=${ids[1]}&after=${ids[2]}`,
       { token: memberAuth.token },
     );
     assert.equal(badQuery.status, 400);
-    const badLimit = await httpsRequest(
+    const badLimit = await httpRequest(
       env.port,
       "GET",
       `/api/v1/channels/${paging.id}/messages?limit=0`,
       { token: memberAuth.token },
     );
     assert.equal(badLimit.status, 400);
-    const missingChannel = await httpsRequest(
+    const missingChannel = await httpRequest(
       env.port,
       "GET",
       "/api/v1/channels/999999/messages",
@@ -726,14 +713,14 @@ test("channels and messages enforce permissions, idempotency, history pagination
     );
     assert.equal(missingChannel.status, 404);
 
-    const forbiddenDelete = await httpsRequest(
+    const forbiddenDelete = await httpRequest(
       env.port,
       "DELETE",
       `/api/v1/messages/${adminMessageId}`,
       { token: memberAuth.token },
     );
     assert.equal(forbiddenDelete.status, 403);
-    const ownDelete = await httpsRequest(
+    const ownDelete = await httpRequest(
       env.port,
       "DELETE",
       `/api/v1/messages/${ack1.message.id}`,
@@ -742,14 +729,14 @@ test("channels and messages enforce permissions, idempotency, history pagination
     assert.equal(ownDelete.status, 200);
     await adminWs.waitForEvent("message_deleted", (m) => m.messageId === ack1.message.id,
     );
-    const adminDelete = await httpsRequest(
+    const adminDelete = await httpRequest(
       env.port,
       "DELETE",
       `/api/v1/messages/${ids[0]}`,
       { token: adminAuth.token },
     );
     assert.equal(adminDelete.status, 200);
-    const missingDelete = await httpsRequest(
+    const missingDelete = await httpRequest(
       env.port,
       "DELETE",
       "/api/v1/messages/999999",
@@ -757,26 +744,26 @@ test("channels and messages enforce permissions, idempotency, history pagination
     );
     assert.equal(missingDelete.status, 404);
 
-    const rename = await httpsRequest(env.port, "PATCH", `/api/v1/channels/${general.id}`, {
+    const rename = await httpRequest(env.port, "PATCH", `/api/v1/channels/${general.id}`, {
       token: adminAuth.token,
       body: { name: "renamed" },
     });
     assert.equal(rename.status, 200);
     await memberWs.waitForEvent("channel_renamed", (m) => m.channel.id === general.id,
     );
-    const memberRename = await httpsRequest(env.port, "PATCH", `/api/v1/channels/${general.id}`, {
+    const memberRename = await httpRequest(env.port, "PATCH", `/api/v1/channels/${general.id}`, {
       token: memberAuth.token,
       body: { name: "hacked" },
     });
     assert.equal(memberRename.status, 403);
 
-    const channelDelete = await httpsRequest(env.port, "DELETE", `/api/v1/channels/${paging.id}`, {
+    const channelDelete = await httpRequest(env.port, "DELETE", `/api/v1/channels/${paging.id}`, {
       token: adminAuth.token,
     });
     assert.equal(channelDelete.status, 200);
     await memberWs.waitForEvent("channel_deleted", (m) => m.channelId === paging.id,
     );
-    const deletedMessages = await httpsRequest(
+    const deletedMessages = await httpRequest(
       env.port,
       "GET",
       `/api/v1/channels/${paging.id}/messages`,
@@ -784,14 +771,14 @@ test("channels and messages enforce permissions, idempotency, history pagination
     );
     assert.equal(deletedMessages.status, 404);
 
-    const invalidJson = await httpsRequest(
+    const invalidJson = await httpRequest(
       env.port,
       "POST",
       `/api/v1/channels/${general.id}/messages`,
       { token: memberAuth.token, rawBody: "{not json" },
     );
     assert.equal(invalidJson.status, 400);
-    const wrongContentType = await httpsRequest(
+    const wrongContentType = await httpRequest(
       env.port,
       "POST",
       `/api/v1/channels/${general.id}/messages`,
@@ -802,7 +789,7 @@ test("channels and messages enforce permissions, idempotency, history pagination
       },
     );
     assert.equal(wrongContentType.status, 400);
-    const tooLong = await httpsRequest(
+    const tooLong = await httpRequest(
       env.port,
       "POST",
       `/api/v1/channels/${general.id}/messages`,
@@ -812,7 +799,7 @@ test("channels and messages enforce permissions, idempotency, history pagination
       },
     );
     assert.equal(tooLong.status, 400);
-    const tooBig = await httpsRequest(
+    const tooBig = await httpRequest(
       env.port,
       "POST",
       `/api/v1/channels/${general.id}/messages`,
@@ -822,14 +809,14 @@ test("channels and messages enforce permissions, idempotency, history pagination
       },
     );
     assert.equal(tooBig.status, 413);
-    const emptyContent = await httpsRequest(
+    const emptyContent = await httpRequest(
       env.port,
       "POST",
       `/api/v1/channels/${general.id}/messages`,
       { token: memberAuth.token, body: { clientId: "empty", content: "   " } },
     );
     assert.equal(emptyContent.status, 400);
-    const invalidClient = await httpsRequest(
+    const invalidClient = await httpRequest(
       env.port,
       "POST",
       `/api/v1/channels/${general.id}/messages`,
@@ -837,12 +824,12 @@ test("channels and messages enforce permissions, idempotency, history pagination
     );
     assert.equal(invalidClient.status, 400);
 
-    const logout = await httpsRequest(env.port, "POST", "/api/v1/auth/logout", {
+    const logout = await httpRequest(env.port, "POST", "/api/v1/auth/logout", {
       token: memberAuth.token,
     });
     assert.equal(logout.status, 200);
     await waitFor(() => memberWs.closed, 2_000, "revoked websocket close");
-    const revokedMe = await httpsRequest(env.port, "GET", "/api/v1/me", {
+    const revokedMe = await httpRequest(env.port, "GET", "/api/v1/me", {
       token: memberAuth.token,
     });
     assert.equal(revokedMe.status, 401);

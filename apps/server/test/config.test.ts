@@ -3,7 +3,6 @@ import test from "node:test";
 
 import {
   loadConfig,
-  parseCertNames,
   parsePort,
   parseTrustedProxyList,
   validateControlToken,
@@ -16,12 +15,8 @@ const BASE_ENV = {
 
 test("loadConfig provides safe defaults", () => {
   const config = loadConfig(BASE_ENV);
-  assert.equal(config.httpsPort, 8443);
-  assert.deepEqual(config.certNames, ["localhost", "127.0.0.1"]);
+  assert.equal(config.httpPort, 8443);
   assert.equal(config.dataDir, "/data");
-  assert.equal(config.certPath, "/data/cert/server.crt");
-  assert.equal(config.keyPath, "/data/cert/server.key");
-  assert.equal(config.customTls, false);
   assert.equal(config.serverPassword, null);
   assert.deepEqual(config.trustedProxies, []);
   assert.equal(config.voicePublicHost, "localhost");
@@ -46,36 +41,11 @@ test("loadConfig requires DATABASE_URL and a valid control token", () => {
 });
 
 test("parsePort accepts valid ports and rejects invalid values", () => {
-  assert.equal(parsePort(undefined, "HTTPS_PORT", 8443), 8443);
-  assert.equal(parsePort("9443", "HTTPS_PORT", 8443), 9443);
-  assert.throws(() => parsePort("0", "HTTPS_PORT", 8443));
-  assert.throws(() => parsePort("70000", "HTTPS_PORT", 8443));
-  assert.throws(() => parsePort("443x", "HTTPS_PORT", 8443));
-});
-
-test("parseCertNames accepts hostnames and IPs and rejects injection", () => {
-  assert.deepEqual(parseCertNames("chat.example.com, 10.0.0.5, ::1"), [
-    "chat.example.com",
-    "10.0.0.5",
-    "::1",
-  ]);
-  assert.throws(() => parseCertNames("localhost/evil"));
-  assert.throws(() => parseCertNames(" "));
-  assert.throws(() => parseCertNames("bad_host"));
-});
-
-test("custom TLS paths must be paired", () => {
-  assert.throws(() =>
-    loadConfig({ ...BASE_ENV, TLS_CERT_PATH: "/etc/cert.pem" }),
-  );
-  const config = loadConfig({
-    ...BASE_ENV,
-    TLS_CERT_PATH: "/etc/cert.pem",
-    TLS_KEY_PATH: "/etc/key.pem",
-  });
-  assert.equal(config.customTls, true);
-  assert.equal(config.certPath, "/etc/cert.pem");
-  assert.equal(config.keyPath, "/etc/key.pem");
+  assert.equal(parsePort(undefined, "HTTP_PORT", 8443), 8443);
+  assert.equal(parsePort("9443", "HTTP_PORT", 8443), 9443);
+  assert.throws(() => parsePort("0", "HTTP_PORT", 8443));
+  assert.throws(() => parsePort("70000", "HTTP_PORT", 8443));
+  assert.throws(() => parsePort("443x", "HTTP_PORT", 8443));
 });
 
 test("trusted proxy list and server password configuration validate", () => {

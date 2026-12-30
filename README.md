@@ -51,9 +51,8 @@ currently skipped; CI runs the Linux gates.
 
 ## Server stack
 
-The stack publishes only HTTPS (default 8443/tcp) and voice UDP (default
-40000/udp). PostgreSQL and the voice control channel stay on the private
-compose network. On first start, if no certificate is configured, the backend
-generates a self-signed certificate under the persistent certificate volume and
-logs its SHA-256 fingerprint. See `docs/DEPLOYMENT.md` for Caddy and trusted
-proxy notes.
+The stack publishes the backend HTTP port (default 8443/tcp, plain HTTP for the
+reverse proxy) and voice UDP (default 40000/udp). PostgreSQL and the voice
+control channel stay on the private compose network. Run Caddy in front to
+terminate HTTPS/WSS for clients and keep the backend HTTP port off untrusted
+networks. See `docs/DEPLOYMENT.md` for the Caddy and trusted proxy notes.

@@ -1,4 +1,4 @@
-import https from "node:https";
+import http from "node:http";
 import type { AddressInfo } from "node:net";
 
 import { ChallengeStore } from "./auth.ts";
@@ -9,25 +9,23 @@ import { createPool, runMigrations } from "./db.ts";
 import { createRequestHandler } from "./http.ts";
 import { TokenBucketLimiter } from "./rate-limit.ts";
 import { parseTrustedProxies } from "./trusted-proxy.ts";
-import type { TlsMaterial } from "./tls.ts";
 import { VoiceManager } from "./voice.ts";
 import { RealtimeHub } from "./ws.ts";
 
 export type StartBackendOptions = {
-  tls: TlsMaterial;
   controlOverrides?: Partial<ControlClientOptions>;
   onWarning?: (message: string) => void;
 };
 
 export type RunningBackend = {
-  httpsPort: number;
+  httpPort: number;
   voice: VoiceManager;
   close(): Promise<void>;
 };
 
 export async function startBackend(
   config: ServerConfig,
-  options: StartBackendOptions,
+  options: StartBackendOptions = {},
 ): Promise<RunningBackend> {
   const pool = createPool(config.databaseUrl);
   try {
@@ -69,14 +67,7 @@ export async function startBackend(
   const realtime = new RealtimeHub(context);
   hub = realtime;
 
-  const server = https.createServer(
-    {
-      key: options.tls.key,
-      cert: options.tls.cert,
-      minVersion: "TLSv1.2",
-    },
-    createRequestHandler(context),
-  );
+  const server = http.createServer(createRequestHandler(context));
   server.on("clientError", (_error, socket) => {
     socket.destroy();
   });
@@ -86,12 +77,12 @@ export async function startBackend(
 
   voice.start();
 
-  let httpsPort: number;
+  let httpPort: number;
   try {
     await new Promise<void>((resolve, reject) => {
       const onError = (error: Error): void => reject(error);
       server.once("error", onError);
-      server.listen(config.httpsPort, "0.0.0.0", () => {
+      server.listen(config.httpPort, "0.0.0.0", () => {
         server.off("error", onError);
         resolve();
       });
@@ -100,7 +91,7 @@ export async function startBackend(
     if (address === null || typeof address === "string") {
       throw new Error("backend did not bind a TCP port");
     }
-    httpsPort = address.port;
+    httpPort = address.port;
   } catch (error) {
     realtime.stop();
     voice.stop();
@@ -110,7 +101,7 @@ export async function startBackend(
 
   let closed = false;
   return {
-    httpsPort,
+    httpPort,
     voice,
     async close(): Promise<void> {
       if (closed) return;

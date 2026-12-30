@@ -2,7 +2,7 @@ import { execFile as execFileCallback, spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { generateKeyPairSync, sign, type KeyObject } from "node:crypto";
 import { promises as fs } from "node:fs";
-import https from "node:https";
+import http from "node:http";
 import { createServer as createNetServer, type Server, type Socket } from "node:net";
 import os from "node:os";
 import path from "node:path";
@@ -177,55 +177,13 @@ export async function startTempPostgres(): Promise<PostgresCluster> {
   };
 }
 
-export type TestTls = {
-  certPath: string;
-  keyPath: string;
-  dir: string;
-  cleanup(): Promise<void>;
-};
-
-export async function createTestTls(): Promise<TestTls> {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "roger-tls-"));
-  const keyPath = path.join(dir, "server.key");
-  const certPath = path.join(dir, "server.crt");
-  await execFile("openssl", [
-    "req",
-    "-x509",
-    "-newkey",
-    "rsa:2048",
-    "-sha256",
-    "-nodes",
-    "-days",
-    "1",
-    "-subj",
-    "/CN=localhost",
-    "-addext",
-    "subjectAltName=IP:127.0.0.1,DNS:localhost",
-    "-keyout",
-    keyPath,
-    "-out",
-    certPath,
-  ]);
-  return {
-    certPath,
-    keyPath,
-    dir,
-    async cleanup(): Promise<void> {
-      await fs.rm(dir, { recursive: true, force: true });
-    },
-  };
-}
-
 export function buildTestConfig(
   databaseUrl: string,
-  tls: TestTls,
   envOverrides: Record<string, string | undefined> = {},
 ): ServerConfig {
   const baseEnv: Record<string, string | undefined> = {
     DATABASE_URL: databaseUrl,
-    DATA_DIR: path.join(tls.dir, "data"),
-    TLS_CERT_PATH: tls.certPath,
-    TLS_KEY_PATH: tls.keyPath,
+    DATA_DIR: path.join(os.tmpdir(), "roger-test-data"),
     VOICE_CONTROL_TOKEN: TEST_CONTROL_TOKEN,
     TRUSTED_PROXIES: "127.0.0.1,::1",
     VOICE_PUBLIC_HOST: "127.0.0.1",
@@ -233,7 +191,7 @@ export function buildTestConfig(
     ...envOverrides,
   };
   const config = loadConfig(baseEnv);
-  config.httpsPort = 0;
+  config.httpPort = 0;
   return config;
 }
 
@@ -244,7 +202,7 @@ export type JsonResponse = {
   text: string;
 };
 
-export function httpsRequest(
+export function httpRequest(
   port: number,
   method: string,
   requestPath: string,
@@ -273,13 +231,12 @@ export function httpsRequest(
     if (payload !== undefined) {
       headerList["content-length"] = String(payload.length);
     }
-    const req = https.request(
+    const req = http.request(
       {
         host: "127.0.0.1",
         port,
         method,
         path: requestPath,
-        rejectUnauthorized: false,
         headers: headerList,
       },
       (res) => {
@@ -354,13 +311,13 @@ export async function registerThroughApi(
     headers?: Record<string, string>;
   } = {},
 ): Promise<JsonResponse> {
-  const challengeResponse = await httpsRequest(port, "POST", "/api/v1/auth/register/challenge", {
+  const challengeResponse = await httpRequest(port, "POST", "/api/v1/auth/register/challenge", {
     body: { publicKey: identity.publicKeyHex, name },
     ...(options.headers !== undefined ? { headers: options.headers } : {}),
   });
   if (challengeResponse.status !== 200) return challengeResponse;
   const challengeBody = challengeResponse.body as { challengeId: string; challenge: string };
-  return httpsRequest(port, "POST", "/api/v1/auth/register", {
+  return httpRequest(port, "POST", "/api/v1/auth/register", {
     body: {
       challengeId: challengeBody.challengeId,
       invite,
@@ -381,13 +338,13 @@ export async function loginThroughApi(
     headers?: Record<string, string>;
   } = {},
 ): Promise<JsonResponse> {
-  const challengeResponse = await httpsRequest(port, "POST", "/api/v1/auth/login/challenge", {
+  const challengeResponse = await httpRequest(port, "POST", "/api/v1/auth/login/challenge", {
     body: { publicKey: identity.publicKeyHex },
     ...(options.headers !== undefined ? { headers: options.headers } : {}),
   });
   if (challengeResponse.status !== 200) return challengeResponse;
   const challengeBody = challengeResponse.body as { challengeId: string; challenge: string };
-  return httpsRequest(port, "POST", "/api/v1/auth/login", {
+  return httpRequest(port, "POST", "/api/v1/auth/login", {
     body: {
       challengeId: challengeBody.challengeId,
       signature: identity.signLogin(challengeBody.challenge),
@@ -431,9 +388,7 @@ export class WsTestClient {
   }
 
   static async connect(port: number, query = ""): Promise<WsTestClient> {
-    const ws = new WebSocket(`wss://127.0.0.1:${port}/ws${query}`, {
-      rejectUnauthorized: false,
-    });
+    const ws = new WebSocket(`ws://127.0.0.1:${port}/ws${query}`);
     await new Promise<void>((resolve, reject) => {
       ws.once("open", () => resolve());
       ws.once("error", (error) => reject(error));

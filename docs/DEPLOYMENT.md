@@ -2,18 +2,12 @@
 
 ## Reverse proxy (Caddy)
 
-The backend serves HTTPS and WSS only; it has no plain HTTP listener. With
-Caddy in front, configure the upstream TLS trust and put the server certificate
-names in `CERT_NAMES`:
+The backend serves plain HTTP/WS on a private port and generates no
+certificates. Caddy terminates HTTPS/WSS publicly and proxies to the backend:
 
 ```
 chat.example.com {
-    reverse_proxy https://10.0.0.5:8443 {
-        transport http {
-            # copy of the server's certificate; its names must include 10.0.0.5
-            tls_trust_pool file /etc/caddy/roger.crt
-        }
-    }
+    reverse_proxy 10.0.0.5:8443
 }
 ```
 
@@ -25,19 +19,11 @@ headers (`X-Forwarded-For`, `-Proto`, `-Host`) are ignored unless the peer is in
 `TRUSTED_PROXIES`; in a chain the backend uses the rightmost address that is not
 trusted. The `Host` header is not trusted (Caddy 2.11+ rewrites it).
 
-## Direct clients
-
-Clients normally connect through Caddy. A direct HTTPS/WSS connection to the
-backend works only if its certificate is trusted by the client OS trust store.
-On first start without configured `TLS_CERT_PATH`/`TLS_KEY_PATH`, the backend
-generates a self-signed certificate under the persistent certificate volume,
-logs its SHA-256 fingerprint, and never overwrites an existing certificate.
-Install that certificate in the OS trust store (`update-ca-certificates` on
-Fedora/RHEL variants or `/usr/local/share/ca-certificates` + update on
-Debian/Ubuntu; Windows: import into Trusted Root Certification Authorities) or
-use an operator-provided certificate. The direct-connection path is covered by
-automated TLS tests here, but OS trust-store installation on Linux desktop and
-Windows still needs manual verification.
+Do **not** publish the backend HTTP port on untrusted networks. Keep the backend
+and Caddy on a private network or host-local network; firewall the backend port
+so only the reverse proxy can reach it. Clients connect only to Caddy using its
+trusted HTTPS certificate. The desktop client never disables TLS certificate
+verification.
 
 ## Authentication and first admin
 
@@ -71,18 +57,30 @@ invite token to the new user for registration. If `SERVER_PASSWORD` is set in
 `.env`, login and registration must also include it; leave it empty to use
 Ed25519 only. Never log tokens, keys, or passwords; the backend does not.
 
+## Building from a deployment directory
+
+`scripts/prepare-deploy.sh <dir>` copies `Containerfile` and
+`docker-compose.yml` into a staging directory and generates a `.env` with the
+required secrets. The `Containerfile` fetches the source from
+`https://github.com/horihalds/roger.git` (default ref `main`) during the image
+build, so a local source checkout is not required to build the server images.
+Override `ROGER_REPO_URL` / `ROGER_REF` as Docker build args to pin a specific
+commit or tag.
+
 ## Ports, migrations, and private services
 
-Compose publishes only the HTTPS port (`HTTPS_PORT`, default 8443/tcp) and the
-voice UDP port (`VOICE_PORT`, default 40000/udp). PostgreSQL and the
-backend/voice control channel are not published. The backend applies numbered
+Compose publishes the backend plain-HTTP port (`HTTP_PORT`, default 8443/tcp;
+intended only for the reverse proxy) and the voice UDP port (`VOICE_PORT`,
+default 40000/udp). PostgreSQL and the backend/voice control channel are not
+published. Restrict access to the backend HTTP port so only Caddy can reach it. The backend applies numbered
 SQL migrations from `apps/server/migrations` on startup (and in `admin-cli`);
 do not edit applied migrations. `VOICE_CONTROL_TOKEN` must be exactly 128 hex
 characters (64 random bytes via `openssl rand -hex 64`); invalid or all-zero
 halves fail startup.
 
-Relevant settings (see `.env.example`): `TRUSTED_PROXIES`, `SERVER_PASSWORD`,
-`VOICE_PUBLIC_HOST`, `VOICE_PORT`, `VOICE_CONTROL_HOST`, `VOICE_CONTROL_PORT`,
+Relevant settings (see `.env.example`): `HTTP_PORT`, `TRUSTED_PROXIES`,
+`SERVER_PASSWORD`, `VOICE_PUBLIC_HOST`, `VOICE_PORT`, `VOICE_CONTROL_HOST`,
+`VOICE_CONTROL_PORT`,
 `VOICE_CONTROL_TOKEN`, `VOICE_WSS_GRACE_MS` (default 30000), and the voice
 server tunables `VOICE_SESSION_IDLE_MS`, `VOICE_CONTROL_TIMEOUT_MS`,
 `VOICE_RATE_LIMIT_PPS`, `VOICE_RATE_LIMIT_BURST`.
@@ -101,8 +99,9 @@ details. Summary:
 - The backend sends CORS headers only for the exact Tauri/dev origins (`tauri://
   localhost`, `http://tauri.localhost`, `https://tauri.localhost`,
   `http://localhost:5173`, `http://127.0.0.1:5173`); no wildcard or credentials.
-- Direct (non-Caddy) desktop connections require the backend certificate to be
-  installed in the OS trust store; verification is never disabled.
+- Desktop clients must connect through the HTTPS/WSS reverse proxy; do not
+  connect them directly to the backend's plain HTTP port outside a trusted
+  local test environment.
 - Pushing a tag `vX.Y.Z` builds the Windows NSIS installer and raw executable in
   `.github/workflows/release.yml`, attaches a changelog generated from commits
   since the previous tag, and creates a GitHub release. Keep the version in root

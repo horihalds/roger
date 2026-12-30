@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn, type ChildProcess } from "node:child_process";
-import { existsSync, promises as fs } from "node:fs";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
@@ -14,9 +14,8 @@ import {
   TEST_CONTROL_TOKEN,
   WsTestClient,
   buildTestConfig,
-  createTestTls,
   getFreePort,
-  httpsRequest,
+  httpRequest,
   loginThroughApi,
   seedAdmin,
   startTempPostgres,
@@ -43,7 +42,6 @@ test(
   async () => {
     assert.ok(binary);
     const cluster = await startTempPostgres();
-    const tls = await createTestTls();
     const db = await cluster.createDatabase();
     const udpPort = await getFreePort();
     const controlPort = await getFreePort();
@@ -70,7 +68,7 @@ test(
         5_000,
         "rust voice-server listening",
       );
-      const config = buildTestConfig(db.url, tls, {
+      const config = buildTestConfig(db.url, {
         VOICE_CONTROL_HOST: "127.0.0.1",
         VOICE_CONTROL_PORT: String(controlPort),
         VOICE_PUBLIC_HOST: "127.0.0.1",
@@ -79,10 +77,6 @@ test(
       });
       const admin = await seedAdmin(db.url);
       backend = await startBackend(config, {
-        tls: {
-          key: await fs.readFile(tls.keyPath),
-          cert: await fs.readFile(tls.certPath),
-        },
         controlOverrides: { reconnectDelayMs: 40 },
         onWarning: () => undefined,
       });
@@ -91,10 +85,10 @@ test(
         5_000,
         "backend control ready",
       );
-      const login = await loginThroughApi(backend.httpsPort, admin.identity);
+      const login = await loginThroughApi(backend.httpPort, admin.identity);
       assert.equal(login.status, 200, login.text);
       const auth = login.body as AuthResponse;
-      const client = await WsTestClient.connect(backend.httpsPort);
+      const client = await WsTestClient.connect(backend.httpPort);
       clients.push(client);
       await client.authenticate(auth.token);
 
@@ -123,7 +117,7 @@ test(
         (message) => message.requestId === "rust-leave-2",
       );
 
-      const health = await httpsRequest(backend.httpsPort, "GET", "/healthz");
+      const health = await httpRequest(backend.httpPort, "GET", "/healthz");
       assert.equal(health.status, 200);
       assert.deepEqual(health.body, {
         ok: true,
@@ -143,7 +137,6 @@ test(
           }, 1_000).unref();
         });
       }
-      await tls.cleanup();
       await cluster.stop();
     }
   },
