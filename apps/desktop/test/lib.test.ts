@@ -11,7 +11,7 @@ import {
 } from "../src/lib/messages.ts";
 import { apiUrl, normalizeServerUrl, wsUrl } from "../src/lib/serverUrl.ts";
 
-test("server URLs must be https origins without paths or credentials", () => {
+test("server URLs require https except local loopback HTTP", () => {
   assert.equal(
     normalizeServerUrl("https://chat.example.com"),
     "https://chat.example.com",
@@ -20,13 +20,23 @@ test("server URLs must be https origins without paths or credentials", () => {
     normalizeServerUrl("https://10.0.0.5:8443/"),
     "https://10.0.0.5:8443",
   );
+  assert.equal(
+    normalizeServerUrl("http://localhost:8443/"),
+    "http://localhost:8443",
+  );
+  assert.equal(
+    normalizeServerUrl("http://127.0.0.1:8443"),
+    "http://127.0.0.1:8443",
+  );
   assert.throws(() => normalizeServerUrl("http://chat.example.com"));
+  assert.throws(() => normalizeServerUrl("http://10.0.0.5:8443"));
   assert.throws(() => normalizeServerUrl("https://chat.example.com/api"));
   assert.throws(() => normalizeServerUrl("https://user:pass@chat.example.com"));
   assert.throws(() => normalizeServerUrl("https://chat.example.com?x=1"));
   assert.throws(() => normalizeServerUrl(""));
   assert.equal(apiUrl("https://chat.example.com", "/api/v1/me"), "https://chat.example.com/api/v1/me");
   assert.equal(wsUrl("https://chat.example.com:8443"), "wss://chat.example.com:8443/ws");
+  assert.equal(wsUrl("http://localhost:8443"), "ws://localhost:8443/ws");
 });
 
 test("linkification only links http/https URLs and keeps other text literal", () => {

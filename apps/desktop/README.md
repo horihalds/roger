@@ -63,9 +63,11 @@ updated when bumping the version.
   opener command (`xdg-open`, `rundll32 url.dll,FileProtocolHandler`, or `open`)
   with scheme/character validation and no opener plugin dependency.
 - **TLS**: the client connects via the operator's HTTPS/WSS reverse proxy and
-  uses the OS trust store; certificate verification is never disabled. The
-  backend itself speaks plain HTTP behind the reverse proxy and must not be
-  exposed directly.
+  uses the OS trust store; certificate verification is never disabled. For
+  local development only, plain `http://localhost` / `http://127.0.0.1`
+  (and matching `ws://`) is allowed to connect directly to the backend; remote
+  HTTP URLs are rejected. The backend HTTP port must not be exposed to
+  untrusted networks.
 - **CORS**: the backend allows only exact Tauri/dev origins (`tauri://localhost`,
   `http://tauri.localhost`, `https://tauri.localhost`,
   `http://localhost:5173`, `http://127.0.0.1:5173`) without wildcard or

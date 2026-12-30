@@ -66,20 +66,46 @@ pub fn validate_server_url(raw: &str) -> Result<String, String> {
     if value.chars().any(|c| c.is_whitespace() || c.is_control()) {
         return Err("server URL must not contain whitespace or control characters".to_owned());
     }
-    let rest = value
-        .strip_prefix("https://")
-        .ok_or_else(|| "server URL must start with https://".to_owned())?;
+    let (scheme, rest) = if let Some(rest) = value.strip_prefix("https://") {
+        ("https", rest)
+    } else if let Some(rest) = value.strip_prefix("http://") {
+        ("http", rest)
+    } else {
+        return Err("server URL must start with https:// (or http:// for localhost)".to_owned());
+    };
     if rest.is_empty() || rest.contains(['/', '?', '#', '@']) {
         return Err(
-            "server URL must be https://<host>[:port] without path, query or credentials"
+            "server URL must be <scheme>://<host>[:port] without path, query or credentials"
                 .to_owned(),
         );
     }
-    if rest.contains(':') && !rest.starts_with('[') {
-        let mut parts = rest.splitn(2, ':');
-        let host = parts.next().unwrap_or_default();
-        let port = parts.next().unwrap_or_default();
-        if host.is_empty() || port.is_empty() || !port.bytes().all(|b| b.is_ascii_digit()) {
+    let (host, port) = if let Some(inside) = rest.strip_prefix('[') {
+        let end = inside
+            .find(']')
+            .ok_or_else(|| "server URL has an invalid IPv6 host".to_owned())?;
+        let host = &inside[..end];
+        if host.is_empty() {
+            return Err("server URL has an invalid IPv6 host".to_owned());
+        }
+        let suffix = &inside[end + 1..];
+        if suffix.is_empty() {
+            (host, None)
+        } else {
+            let port = suffix
+                .strip_prefix(':')
+                .ok_or_else(|| "server URL has an invalid port".to_owned())?;
+            (host, Some(port))
+        }
+    } else if let Some((host, port)) = rest.split_once(':') {
+        if host.is_empty() || port.is_empty() {
+            return Err("server URL has an invalid host or port".to_owned());
+        }
+        (host, Some(port))
+    } else {
+        (rest, None)
+    };
+    if let Some(port) = port {
+        if port.is_empty() || !port.bytes().all(|b| b.is_ascii_digit()) {
             return Err("server URL has an invalid port".to_owned());
         }
         let parsed: u32 = port
@@ -88,28 +114,17 @@ pub fn validate_server_url(raw: &str) -> Result<String, String> {
         if parsed == 0 || parsed > 65_535 {
             return Err("server URL port must be between 1 and 65535".to_owned());
         }
-    } else if rest.starts_with('[') {
-        let end = rest
-            .find(']')
-            .ok_or_else(|| "server URL has an invalid IPv6 host".to_owned())?;
-        if end <= 1 {
-            return Err("server URL has an invalid IPv6 host".to_owned());
-        }
-        let suffix = &rest[end + 1..];
-        if !suffix.is_empty() {
-            let port = suffix
-                .strip_prefix(':')
-                .ok_or_else(|| "server URL has an invalid port".to_owned())?;
-            if port.is_empty() || !port.bytes().all(|b| b.is_ascii_digit()) {
-                return Err("server URL has an invalid port".to_owned());
-            }
-            let parsed: u32 = port
-                .parse()
-                .map_err(|_| "server URL has an invalid port".to_owned())?;
-            if parsed == 0 || parsed > 65_535 {
-                return Err("server URL port must be between 1 and 65535".to_owned());
-            }
-        }
+    }
+    if scheme == "http"
+        && !matches!(
+            host.to_ascii_lowercase().as_str(),
+            "localhost" | "127.0.0.1"
+        )
+    {
+        return Err(
+            "http:// is only allowed for localhost or 127.0.0.1; use https:// for remote servers"
+                .to_owned(),
+        );
     }
     Ok(value.to_owned())
 }
@@ -206,7 +221,16 @@ mod tests {
             validate_server_url("https://10.0.0.5:8443").expect("valid"),
             "https://10.0.0.5:8443"
         );
+        assert_eq!(
+            validate_server_url("http://localhost:8443").expect("local http valid"),
+            "http://localhost:8443"
+        );
+        assert_eq!(
+            validate_server_url("http://127.0.0.1:8443").expect("local http valid"),
+            "http://127.0.0.1:8443"
+        );
         assert!(validate_server_url("http://chat.example.com").is_err());
+        assert!(validate_server_url("http://10.0.0.5:8443").is_err());
         assert!(validate_server_url("https://chat.example.com/path").is_err());
         assert!(validate_server_url("https://chat.example.com:99999").is_err());
         assert!(validate_server_url("https://user@chat.example.com").is_err());
