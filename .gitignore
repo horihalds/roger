@@ -1,0 +1,10 @@
+/target/
+**/target/
+node_modules/
+**/node_modules/
+.env
+*.log
+reference/
+.cargo/
+apps/desktop/dist/
+apps/desktop/src-tauri/gen/

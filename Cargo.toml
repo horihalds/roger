@@ -1,0 +1,17 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/voice-protocol",
+    "crates/voice-engine",
+    "crates/voice-server",
+    "crates/voice-cli",
+    "apps/desktop/src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "deny"

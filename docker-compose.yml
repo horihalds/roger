@@ -1,0 +1,88 @@
+services:
+  postgres:
+    image: docker.io/library/postgres:17.12-trixie@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-roger}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-roger}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  backend:
+    build:
+      context: .
+      dockerfile: Containerfile
+      target: backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      HTTPS_PORT: ${HTTPS_PORT:-8443}
+      DATA_DIR: /data
+      CERT_NAMES: ${CERT_NAMES:-localhost,127.0.0.1}
+      TLS_CERT_PATH: ${TLS_CERT_PATH:-}
+      TLS_KEY_PATH: ${TLS_KEY_PATH:-}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+      SERVER_PASSWORD: ${SERVER_PASSWORD:-}
+      MAX_UPLOAD_SIZE: ${MAX_UPLOAD_SIZE:-268435456}
+      DATABASE_URL: postgres://${POSTGRES_USER:-roger}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-roger}
+      VOICE_PUBLIC_HOST: ${VOICE_PUBLIC_HOST:-localhost}
+      VOICE_PORT: ${VOICE_PORT:-40000}
+      VOICE_CONTROL_HOST: ${VOICE_CONTROL_HOST:-voice}
+      VOICE_CONTROL_PORT: ${VOICE_CONTROL_PORT:-40001}
+      VOICE_CONTROL_TOKEN: ${VOICE_CONTROL_TOKEN:?set VOICE_CONTROL_TOKEN in .env}
+      VOICE_WSS_GRACE_MS: ${VOICE_WSS_GRACE_MS:-30000}
+    ports:
+      - "${HTTPS_PORT:-8443}:${HTTPS_PORT:-8443}"
+    volumes:
+      - backend-uploads:/data/uploads
+      - backend-cert:/data/cert
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "const https=require('node:https');const r=https.get({host:'127.0.0.1',port:process.env.HTTPS_PORT||'8443',path:'/healthz',rejectUnauthorized:false},res=>process.exit(res.statusCode===200?0:1));r.on('error',()=>process.exit(1));",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  voice:
+    build:
+      context: .
+      dockerfile: Containerfile
+      target: voice-server
+    restart: unless-stopped
+    environment:
+      VOICE_PORT: ${VOICE_PORT:-40000}
+      VOICE_CONTROL_HOST: ${VOICE_CONTROL_HOST:-voice}
+      VOICE_CONTROL_PORT: ${VOICE_CONTROL_PORT:-40001}
+      VOICE_CONTROL_TOKEN: ${VOICE_CONTROL_TOKEN:?set VOICE_CONTROL_TOKEN in .env}
+      VOICE_SESSION_IDLE_MS: ${VOICE_SESSION_IDLE_MS:-30000}
+      VOICE_CONTROL_TIMEOUT_MS: ${VOICE_CONTROL_TIMEOUT_MS:-10000}
+      VOICE_RATE_LIMIT_PPS: ${VOICE_RATE_LIMIT_PPS:-60}
+      VOICE_RATE_LIMIT_BURST: ${VOICE_RATE_LIMIT_BURST:-60}
+    ports:
+      - "${VOICE_PORT:-40000}:${VOICE_PORT:-40000}/udp"
+    healthcheck:
+      test: ["CMD-SHELL", "kill -0 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  postgres-data:
+  backend-uploads:
+  backend-cert:

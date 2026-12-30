@@ -1,0 +1,1788 @@
+
+# cargo-vet config file
+
+[cargo-vet]
+version = "0.10"
+
+[imports.bytecode-alliance]
+url = "https://raw.githubusercontent.com/bytecodealliance/wasmtime/main/supply-chain/audits.toml"
+
+[imports.embark-studios]
+url = "https://raw.githubusercontent.com/EmbarkStudios/rust-ecosystem/main/audits.toml"
+
+[imports.google]
+url = "https://raw.githubusercontent.com/google/supply-chain/main/audits.toml"
+
+[imports.isrg]
+url = "https://raw.githubusercontent.com/divviup/libprio-rs/main/supply-chain/audits.toml"
+
+[imports.mozilla]
+url = "https://raw.githubusercontent.com/mozilla/supply-chain/main/audits.toml"
+
+[imports.zcash]
+url = "https://raw.githubusercontent.com/zcash/rust-ecosystem/main/supply-chain/audits.toml"
+
+[[exemptions.adler2]]
+version = "2.0.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.adler32furious]]
+version = "0.1.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.aead]]
+version = "0.6.1"
+criteria = "safe-to-deploy"
+notes = "M2 crypto dependency review (docs/VET_M2_REVIEW.md): Approve exemption. 3 files/893 lines, 0 unsafe, no build/native/fs/net; pure Rust AEAD traits; version-specific waiver, not a security certification."
+
+[[exemptions.alloc-no-stdlib]]
+version = "3.0.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.alloc-stdlib]]
+version = "0.3.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.alsa]]
+version = "0.11.0"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk High). Condition/residual risk: Residual unsafe FFI risk in wrapper code; unused/high-unsafe modules (direct/seq/mixer/etc.) not audited; pinned behind latest. Reassessment/follow-up: No for current cpal PCM path; review before using direct/seq/rawmidi or updating. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification."
+
+[[exemptions.alsa-sys]]
+version = "0.4.0"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk High). Condition/residual risk: Residual: generated FFI declarations depend on system ALSA headers/ABI and were not exhaustively compared; build requires `pkg-config`/libasound headers; no C logic in crate. Reassessment/follow-up: No for exemption; revisit on ALSA/system-header/uplift changes. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification."
+
+[[exemptions.android_system_properties]]
+version = "0.1.7"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Medium). Condition/residual risk: Conditional on Android remaining unsupported in v1; re-review and re-run target graph checks if Android support is added. Reassessment/follow-up: FU-TARGET (section 3.1): reassess if Android target support is added; target graph + FFI/proc-macro/build review + target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification. Android is unsupported in v1; this exemption is not approval for Android targets (FU-TARGET)."
+
+[[exemptions.annotate-snippets]]
+version = "0.11.5"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve exemption (docs/VET_GROUP_C_REVIEW.md). Targeted evidence-based inspection only, not a full security audit; version-specific Cargo Vet exemption, not a security certification. Reassess on version, feature, code-path, or target change."
+
+[[exemptions.anyhow]]
+version = "1.0.105"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.async-channel]]
+version = "2.5.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.atk]]
+version = "0.19.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.atk-sys]]
+version = "0.19.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.atomic-waker]]
+version = "1.1.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.audio-codec-algorithms]]
+version = "0.8.1"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve exemption (docs/VET_GROUP_C_REVIEW.md). Targeted evidence-based inspection only, not a full security audit; version-specific Cargo Vet exemption, not a security certification. Reassess on version, feature, code-path, or target change."
+
+[[exemptions.audioadapter]]
+version = "5.0.0"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Low). Condition/residual risk: Residual unsafe unchecked-access contract risk; only partial trait/implementation inspection; avoid new custom Adapter implementations without review. Reassessment/follow-up: No for current usage; review if new adapter implementations/APIs are used. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification."
+
+[[exemptions.audioadapter-buffers]]
+version = "5.2.0"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Medium). Condition/residual risk: Residual: only InterleavedSlice/direct path and length macros reviewed; unused adapters/byte conversions not fully audited; must re-review if used. Reassessment/follow-up: No for current path; yes if other adapter/byte-conversion paths are used. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification."
+
+[[exemptions.audioadapter-sample]]
+version = "5.2.0"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve exemption (docs/VET_GROUP_C_REVIEW.md). Targeted evidence-based inspection only, not a full security audit; version-specific Cargo Vet exemption, not a security certification. Reassess on version, feature, code-path, or target change."
+
+[[exemptions.base64]]
+version = "0.21.7"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.base64]]
+version = "0.23.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.bit-set]]
+version = "0.11.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.bit-vec]]
+version = "0.10.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.bitflags]]
+version = "2.13.3"
+criteria = "safe-to-deploy"
+notes = "Group B low-risk exemption decision (docs/VET_REVIEW.md, user-approved): macro_rules bitflags; no build script, proc-macro target, FFI, audio, network or filesystem/command code found in prior review. Version-specific exemption, not a security certification; reassess on version/feature change."
+
+[[exemptions.block-buffer]]
+version = "0.12.3"
+criteria = "safe-to-deploy"
+notes = "M2 crypto dependency review (docs/VET_M2_REVIEW.md): Approve with documented residual risk. 4 files/1,234 lines, 27 unsafe (buffer/MaybeUninit/ptr internals), no build/native/fs/net; targeted inspection only, not a full unsafe audit; reassess on version/feature/code-path change."
+
+[[exemptions.brotli]]
+version = "9.1.6"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.brotli-decompressor]]
+version = "6.4.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.bytes]]
+version = "1.12.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.cairo-rs]]
+version = "0.22.11"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.cairo-sys-rs]]
+version = "0.22.9"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.camino]]
+version = "1.2.6"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.cargo-platform]]
+version = "0.3.5"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.cargo_metadata]]
+version = "0.23.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.cargo_toml]]
+version = "1.0.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.cesu8]]
+version = "1.1.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.cfb]]
+version = "0.14.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.cfg-expr]]
+version = "0.20.11"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve exemption (docs/VET_GROUP_C_REVIEW.md). Targeted evidence-based inspection only, not a full security audit; version-specific Cargo Vet exemption, not a security certification. Reassess on version, feature, code-path, or target change."
+
+[[exemptions.chacha20]]
+version = "0.10.2"
+criteria = "safe-to-deploy"
+notes = "M2 crypto dependency review (docs/VET_M2_REVIEW.md): Approve with documented residual risk. 15 files/3,580 lines, 66 unsafe in runtime-dispatched SIMD backends (SSE2/AVX2/AVX-512/NEON) with soft fallback; targeted inspection only; RUSTSEC-2019-0029 fixed in >=0.2.3; reassess on version/feature/target change."
+
+[[exemptions.chacha20poly1305]]
+version = "0.11.0"
+criteria = "safe-to-deploy"
+notes = "M2 crypto dependency review (docs/VET_M2_REVIEW.md): Approve exemption. 3 files/619 lines, 0 unsafe, no build/native/fs/net; configured default-features=false features=[alloc,zeroize]; IETF ChaCha20-Poly1305 implementation; version-specific waiver, not a security certification."
+
+[[exemptions.cipher]]
+version = "0.5.3"
+criteria = "safe-to-deploy"
+notes = "M2 crypto dependency review (docs/VET_M2_REVIEW.md): Approve exemption. 17 files/2,846 lines, 0 unsafe, no build/native/fs/net; cipher traits; version-specific waiver, not a security certification."
+
+[[exemptions.clang-sys]]
+version = "1.9.1"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk High). Condition/residual risk: Residual build-time trust in local LLVM/clang/libclang toolchain and environment (`LLVM_CONFIG_PATH`/`LIBCLANG_PATH`/PATH); build-only; no runtime inclusion. Reassessment/follow-up: No for v1 exemption; set/pin `LIBCLANG_PATH`/toolchain in CI/release builds as hardening. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification."
+
+[[exemptions.cmov]]
+version = "0.5.4"
+criteria = "safe-to-deploy"
+notes = "M2 crypto dependency review (docs/VET_M2_REVIEW.md): Approve with documented residual risk. 11 files/2,259 lines, 28 unsafe in constant-time selection intrinsics/fallback; targeted inspection only; reassess on version/target change."
+
+[[exemptions.combine]]
+version = "4.6.10"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.concurrent-queue]]
+version = "2.5.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.const-oid]]
+version = "0.10.3"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.cookie]]
+version = "0.18.4"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.cookie-factory]]
+version = "0.3.3"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve exemption (docs/VET_GROUP_C_REVIEW.md). Targeted evidence-based inspection only, not a full security audit; version-specific Cargo Vet exemption, not a security certification. Reassess on version, feature, code-path, or target change."
+
+[[exemptions.core-foundation]]
+version = "0.10.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.core-foundation-sys]]
+version = "0.8.7"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.core-graphics]]
+version = "0.25.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.core-graphics-types]]
+version = "0.2.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.coreaudio-rs]]
+version = "0.14.2"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Medium). Condition/residual risk: Conditional on Apple targets remaining unsupported in v1; re-review if macOS/iOS support is added. Reassessment/follow-up: FU-TARGET (section 3.1): reassess if Apple/macOS/iOS support is added; target graph + ObjC/FFI/generated-binding review + target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification. Apple/macOS/iOS is unsupported in v1; this exemption is not approval for Apple targets (FU-TARGET)."
+
+[[exemptions.cpal]]
+version = "0.18.2"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk High). Condition/residual risk: Residual OS audio FFI/lifetime risk across host backends; only targeted inspection, not comprehensive; Windows WASAPI path untested; local audio daemon/device trust. Follow-up requirement FU-CPAL applies to Windows/support or backend/upgrade changes. Reassessment/follow-up: FU-CPAL (section 3.1): Windows WASAPI support/backend changes/cpal upgrade trigger reassessment; Windows loopback/device/error tests + FFI review required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification."
+
+[[exemptions.cpufeatures]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "M2 crypto dependency review (docs/VET_M2_REVIEW.md): Approve with documented residual risk. 9 files/2,020 lines, 8 unsafe CPU feature detection ops; build.rs runs $RUSTC --print target-features and writes OUT_DIR/feature_cfg.rs (no network); build-time toolchain trust recorded; reassess on toolchain/target/version change."
+
+[[exemptions.crc32fast]]
+version = "1.5.6"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.crossbeam-channel]]
+version = "0.5.17"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.crossbeam-utils]]
+version = "0.8.23"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.crypto-common]]
+version = "0.2.2"
+criteria = "safe-to-deploy"
+notes = "M2 crypto dependency review (docs/VET_M2_REVIEW.md): Approve exemption. 3 files/853 lines, 0 unsafe, no build/native/fs/net; common crypto traits; version-specific waiver, not a security certification."
+
+[[exemptions.cssparser]]
+version = "0.38.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.cssparser-macros]]
+version = "0.7.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.ctor]]
+version = "1.0.15"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.ctutils]]
+version = "0.4.9"
+criteria = "safe-to-deploy"
+notes = "M2 crypto dependency review (docs/VET_M2_REVIEW.md): Approve with documented residual risk. 17 files/4,342 lines, 1 unsafe; constant-time utilities built on cmov; targeted inspection only; reassess on version/feature change."
+
+[[exemptions.curve25519-dalek]]
+version = "5.1.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.curve25519-dalek-derive]]
+version = "0.1.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.darling]]
+version = "0.24.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.darling_core]]
+version = "0.24.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.darling_macro]]
+version = "0.24.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.dasp_sample]]
+version = "0.11.0"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve exemption (docs/VET_GROUP_C_REVIEW.md). Targeted evidence-based inspection only, not a full security audit; version-specific Cargo Vet exemption, not a security certification. Reassess on version, feature, code-path, or target change."
+
+[[exemptions.dbus]]
+version = "0.9.12"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.deranged]]
+version = "0.5.9"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.derive_more]]
+version = "2.1.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.derive_more-impl]]
+version = "2.1.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.digest]]
+version = "0.11.3"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.dirs]]
+version = "7.0.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.dirs-sys]]
+version = "0.5.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.dispatch2]]
+version = "0.3.1"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Medium). Condition/residual risk: Conditional on Apple targets remaining unsupported in v1; re-review if Apple support added. Reassessment/follow-up: FU-TARGET (section 3.1): reassess if Apple/macOS/iOS support is added; target graph + ObjC/FFI/generated-binding review + target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification. Apple/macOS/iOS is unsupported in v1; this exemption is not approval for Apple targets (FU-TARGET)."
+
+[[exemptions.displaydoc]]
+version = "0.2.7"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.dlopen2]]
+version = "0.8.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.dlopen2_derive]]
+version = "0.4.3"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.dom_query]]
+version = "0.30.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.dpi]]
+version = "0.1.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.dtoa]]
+version = "1.0.11"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.dtoa-short]]
+version = "0.3.5"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.dunce]]
+version = "1.0.5"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.dyn-clone]]
+version = "1.0.20"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.ed25519]]
+version = "3.0.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.ed25519-dalek]]
+version = "3.0.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.embed-resource]]
+version = "3.0.12"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.embed_plist]]
+version = "1.2.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.enum-primitive-derive]]
+version = "0.3.0"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve exemption (docs/VET_GROUP_C_REVIEW.md). Targeted evidence-based inspection only, not a full security audit; version-specific Cargo Vet exemption, not a security certification. Reassess on version, feature, code-path, or target change."
+
+[[exemptions.erased-serde]]
+version = "0.4.12"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.event-listener]]
+version = "5.4.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.event-listener-strategy]]
+version = "0.5.4"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.fastrand]]
+version = "2.5.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.fdeflate]]
+version = "0.3.7"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.fiat-crypto]]
+version = "0.3.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.field-offset]]
+version = "0.3.8"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.flate2]]
+version = "1.2.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.fnv]]
+version = "1.0.7"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.foldhash]]
+version = "0.2.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.foreign-types]]
+version = "0.5.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.foreign-types-macros]]
+version = "0.2.4"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.foreign-types-shared]]
+version = "0.3.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.form_urlencoded]]
+version = "1.2.3"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.futures-task]]
+version = "0.3.34"
+criteria = "safe-to-deploy"
+notes = "Group B low-risk exemption decision (docs/VET_REVIEW.md, user-approved): pure Rust task context utility; no build script, proc-macro target, FFI, audio, network or command code found in prior review. Version-specific exemption, not a security certification; reassess on version/feature change."
+
+[[exemptions.futures-util]]
+version = "0.3.34"
+criteria = "safe-to-deploy"
+notes = "Group B deferred review resolved for this pinned version: 25,067 lines/185 files, no build script/proc-macro/FFI/fs/net; 138 unsafe occurrences across 21 files inspected in targeted review of active feature set (std, alloc, async-await, async-await-macro, channel, io, sink; compat/bilock/portable-atomic/unstable not enabled). Reviewed safety invariants in Mutex/BiLock, FuturesUnordered intrusive waker/ready queue/task Drop bomb, Shared, pin projections (MaybeDone/TryMaybeDone/Either/JoinAll/macros), IO buffer/UTF-8 swaps and FlattenUnordered WakerCell; no concrete defect found. Not a full line-by-line audit; residual unsafe concurrency/waker/pin risk accepted for current feature set. RUSTSEC-2020-0059/-0062 fixed in 0.3.34; offline cargo audit is not proof of absence of vulnerabilities. Reassess on update, new feature (notably compat/bilock/portable-atomic/unstable), target change, or direct API adoption."
+
+[[exemptions.gdk]]
+version = "0.19.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.gdk-pixbuf]]
+version = "0.22.11"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.gdk-pixbuf-sys]]
+version = "0.22.9"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.gdk-sys]]
+version = "0.19.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.gdkwayland-sys]]
+version = "0.19.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.gdkx11]]
+version = "0.19.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.gdkx11-sys]]
+version = "0.19.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.getrandom]]
+version = "0.3.4"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.getrandom]]
+version = "0.4.4"
+criteria = "safe-to-deploy"
+notes = "M2 crypto dependency review (docs/VET_M2_REVIEW.md): Approve with documented residual risk. 39 files/2,965 lines, 118 unsafe OS FFI/backends; build.rs only reads CARGO_CFG_SANITIZE; Linux uses getrandom/dlsym with /dev/urandom fallback and Windows uses ProcessPrng raw-dylib; other targets not audited; targeted inspection only; reassess on version/feature/target change."
+
+[[exemptions.gio]]
+version = "0.22.11"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.gio-sys]]
+version = "0.22.11"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.glib]]
+version = "0.22.11"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.glib-macros]]
+version = "0.22.11"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.glib-sys]]
+version = "0.22.11"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.gobject-sys]]
+version = "0.22.9"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.gtk]]
+version = "0.19.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.gtk-sys]]
+version = "0.19.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.gtk3-macros]]
+version = "0.19.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.html5ever]]
+version = "0.40.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.http]]
+version = "1.6.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.http-body]]
+version = "1.1.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.http-body-util]]
+version = "0.1.5"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.httparse]]
+version = "1.10.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.hybrid-array]]
+version = "0.4.16"
+criteria = "safe-to-deploy"
+notes = "M2 crypto dependency review (docs/VET_M2_REVIEW.md): Approve with documented residual risk. 10 files/3,902 lines, 44 unsafe array internals; targeted inspection only; no build/native/fs/net; reassess on version/feature change."
+
+[[exemptions.hyper]]
+version = "1.13.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.hyper-util]]
+version = "0.1.23"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.ico]]
+version = "0.6.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.icu_collections]]
+version = "2.4.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.icu_locale_core]]
+version = "2.4.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.icu_normalizer]]
+version = "2.4.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.icu_normalizer_data]]
+version = "2.4.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.icu_properties]]
+version = "2.4.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.icu_properties_data]]
+version = "2.4.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.icu_provider]]
+version = "2.4.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.ident_case]]
+version = "1.0.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.idna]]
+version = "1.1.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.idna_adapter]]
+version = "1.2.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.infer]]
+version = "0.22.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.inout]]
+version = "0.2.6"
+criteria = "safe-to-deploy"
+notes = "M2 crypto dependency review (docs/VET_M2_REVIEW.md): Approve with documented residual risk. 7 files/1,025 lines, 31 unsafe buffer reference internals; targeted inspection only; no build/native/fs/net; reassess on version/feature change."
+
+[[exemptions.ipnet]]
+version = "2.12.3"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.itertools]]
+version = "0.13.0"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve exemption (docs/VET_GROUP_C_REVIEW.md). Targeted evidence-based inspection only, not a full security audit; version-specific Cargo Vet exemption, not a security certification. Reassess on version, feature, code-path, or target change."
+
+[[exemptions.itoa]]
+version = "1.0.19"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.javascriptcore-rs]]
+version = "2.1.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.javascriptcore-rs-sys]]
+version = "2.1.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.jni]]
+version = "0.21.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.jni]]
+version = "0.22.5"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Medium). Condition/residual risk: Conditional on Android remaining unsupported; re-review if Android support added. Reassessment/follow-up: FU-TARGET (section 3.1): reassess if Android target support is added; target graph + FFI/proc-macro/build review + target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification. Android is unsupported in v1; this exemption is not approval for Android targets (FU-TARGET)."
+
+[[exemptions.jni-macros]]
+version = "0.22.5"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Medium). Condition/residual risk: Conditional on Android remaining unsupported; re-review macro expansion/FFI generation if Android added. Reassessment/follow-up: FU-TARGET (section 3.1): reassess if Android target support is added; target graph + FFI/proc-macro/build review + target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification. Android is unsupported in v1; this exemption is not approval for Android targets (FU-TARGET)."
+
+[[exemptions.jni-sys]]
+version = "0.3.1"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Medium). Condition/residual risk: Conditional on Android remaining unsupported; re-review FFI declarations if Android added. Reassessment/follow-up: FU-TARGET (section 3.1): reassess if Android target support is added; target graph + FFI/proc-macro/build review + target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification. Android is unsupported in v1; this exemption is not approval for Android targets (FU-TARGET)."
+
+[[exemptions.jni-sys]]
+version = "0.4.1"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Medium). Condition/residual risk: Conditional on Android remaining unsupported; re-review FFI declarations if Android added. Reassessment/follow-up: FU-TARGET (section 3.1): reassess if Android target support is added; target graph + FFI/proc-macro/build review + target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification. Android is unsupported in v1; this exemption is not approval for Android targets (FU-TARGET)."
+
+[[exemptions.jni-sys-macros]]
+version = "0.4.1"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Low). Condition/residual risk: Conditional on Android remaining unsupported; re-review if Android support added. Reassessment/follow-up: FU-TARGET (section 3.1): reassess if Android target support is added; target graph + FFI/proc-macro/build review + target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification. Android is unsupported in v1; this exemption is not approval for Android targets (FU-TARGET)."
+
+[[exemptions.json-patch]]
+version = "5.0.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.jsonptr]]
+version = "0.8.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.keyboard-types]]
+version = "0.8.3"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.libappindicator]]
+version = "0.10.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.libappindicator-sys]]
+version = "0.10.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.libdbus-sys]]
+version = "0.2.7"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.libloading]]
+version = "0.8.9"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Medium). Condition/residual risk: Residual dynamic-loader FFI contract risk and build-time trust in chosen library path; partial inspection only. Reassessment/follow-up: No for pinned build-time exemption; revisit on upgrade or if libloading is used outside clang-sys. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification."
+
+[[exemptions.libloading]]
+version = "0.9.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.libredox]]
+version = "0.1.25"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.libspa]]
+version = "0.10.1"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk High). Condition/residual risk: Residual unsafe FFI/raw-pointer wrapper risk in libspa APIs not comprehensively audited; unconditional test C compile requires C compiler/pkg-config; local system header/ABI trust. Reassessment/follow-up: No for pinned exemption with residual accepted; review specific libspa APIs used by cpal before changing audio path. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification."
+
+[[exemptions.libspa-sys]]
+version = "0.10.1"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk High). Condition/residual risk: Residual generated-binding/system-ABI risk and build-toolchain trust; generated output not audited; system headers version must match runtime libs. Reassessment/follow-up: No for exemption under system package management; re-review on system PipeWire/libclang changes or cross-compilation. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification."
+
+[[exemptions.link-section]]
+version = "0.19.5"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.litemap]]
+version = "0.8.3"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.lock_api]]
+version = "0.4.14"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.markup5ever]]
+version = "0.40.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.memoffset]]
+version = "0.9.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.mime]]
+version = "0.3.18"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.minimal-lexical]]
+version = "0.2.1"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Low). Condition/residual risk: Residual unsafe parser-internal risk (partial inspection only), mitigated by build-only local-header use in current graph. Reassessment/follow-up: No for current build path; review if used on untrusted runtime input. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification."
+
+[[exemptions.miniz_oxide]]
+version = "0.8.9"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.miniz_oxide]]
+version = "0.9.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.muda]]
+version = "0.22.3"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.ndk]]
+version = "0.9.0"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Medium). Condition/residual risk: Conditional on Android remaining unsupported; re-review if Android added. Reassessment/follow-up: FU-TARGET (section 3.1): reassess if Android target support is added; target graph + FFI/proc-macro/build review + target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification. Android is unsupported in v1; this exemption is not approval for Android targets (FU-TARGET)."
+
+[[exemptions.ndk-sys]]
+version = "0.6.0+11769913"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Medium). Condition/residual risk: Conditional on Android remaining unsupported; re-review generated bindings/wrapper if Android added. Reassessment/follow-up: FU-TARGET (section 3.1): reassess if Android target support is added; target graph + FFI/proc-macro/build review + target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification. Android is unsupported in v1; this exemption is not approval for Android targets (FU-TARGET)."
+
+[[exemptions.new_debug_unreachable]]
+version = "1.0.6"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.nom]]
+version = "7.1.3"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve exemption (docs/VET_GROUP_C_REVIEW.md). Targeted evidence-based inspection only, not a full security audit; version-specific Cargo Vet exemption, not a security certification. Reassess on version, feature, code-path, or target change."
+
+[[exemptions.nom]]
+version = "8.0.0"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve exemption (docs/VET_GROUP_C_REVIEW.md). Targeted evidence-based inspection only, not a full security audit; version-specific Cargo Vet exemption, not a security certification. Reassess on version, feature, code-path, or target change."
+
+[[exemptions.num-conv]]
+version = "0.2.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.num_enum]]
+version = "0.7.7"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Low). Condition/residual risk: Conditional on Android remaining unsupported; re-review if Android added. Reassessment/follow-up: FU-TARGET (section 3.1): reassess if Android target support is added; target graph + FFI/proc-macro/build review + target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification. Android is unsupported in v1; this exemption is not approval for Android targets (FU-TARGET)."
+
+[[exemptions.num_enum_derive]]
+version = "0.7.7"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Low). Condition/residual risk: Conditional on Android remaining unsupported; re-review if Android added. Reassessment/follow-up: FU-TARGET (section 3.1): reassess if Android target support is added; target graph + FFI/proc-macro/build review + target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification. Android is unsupported in v1; this exemption is not approval for Android targets (FU-TARGET)."
+
+[[exemptions.objc2-app-kit]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.objc2-audio-toolbox]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Medium). Condition/residual risk: Conditional on Apple remaining unsupported; re-review if Apple support added. Reassessment/follow-up: FU-TARGET (section 3.1): reassess if Apple/macOS/iOS support is added; target graph + ObjC/FFI/generated-binding review + target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification. Apple/macOS/iOS is unsupported in v1; this exemption is not approval for Apple targets (FU-TARGET)."
+
+[[exemptions.objc2-avf-audio]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Medium). Condition/residual risk: Conditional on Apple remaining unsupported; re-review if Apple support added. Reassessment/follow-up: FU-TARGET (section 3.1): reassess if Apple/macOS/iOS support is added; target graph + ObjC/FFI/generated-binding review + target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification. Apple/macOS/iOS is unsupported in v1; this exemption is not approval for Apple targets (FU-TARGET)."
+
+[[exemptions.objc2-cloud-kit]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.objc2-core-audio]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Medium). Condition/residual risk: Conditional on Apple remaining unsupported; re-review if Apple support added. Reassessment/follow-up: FU-TARGET (section 3.1): reassess if Apple/macOS/iOS support is added; target graph + ObjC/FFI/generated-binding review + target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification. Apple/macOS/iOS is unsupported in v1; this exemption is not approval for Apple targets (FU-TARGET)."
+
+[[exemptions.objc2-core-audio-types]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Medium). Condition/residual risk: Conditional on Apple remaining unsupported; re-review if Apple support added. Reassessment/follow-up: FU-TARGET (section 3.1): reassess if Apple/macOS/iOS support is added; target graph + ObjC/FFI/generated-binding review + target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification. Apple/macOS/iOS is unsupported in v1; this exemption is not approval for Apple targets (FU-TARGET)."
+
+[[exemptions.objc2-core-data]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.objc2-core-graphics]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.objc2-core-image]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.objc2-core-location]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.objc2-core-text]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.objc2-exception-helper]]
+version = "0.1.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.objc2-io-surface]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.objc2-quartz-core]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.objc2-ui-kit]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.objc2-user-notifications]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.objc2-web-kit]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.once_cell]]
+version = "1.21.4"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.option-ext]]
+version = "0.2.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.opus]]
+version = "0.4.0"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk. FU-OPUS gate satisfied after opusic-sys@0.7.9 scoped review/risk acceptance; thin safe wrapper over libopus FFI, residual C-contract/FFI risk remains. Target-specific condition: none beyond current locked config. Version-specific exemption, not a security certification; reassess on update, feature change, or native opusic-sys change."
+
+[[exemptions.opusic-sys]]
+version = "0.7.9"
+criteria = "safe-to-deploy"
+notes = "Group C scoped review resolved for this pinned version: source provenance previously verified against official libopus 1.6.1 tarball hash (CMakeLists/opus.patch differences recorded); build.rs uses bundled static CMake build, no network call found; production build hardening flags verified (OPUS_HARDENING, OPUS_STACK_PROTECTOR, OPUS_FORTIFY_SOURCE, -fstack-protector-strong, _FORTIFY_SOURCE=2, runtime CPU dispatch); upstream 5 test binaries passed under ASan/UBSan; 200k random/malformed packet decode and 2k encode cycles passed under ASan/UBSan; static archive has no network/file/process imports. Residual risk accepted: 401 vendored C/H files were not line-by-line audited; offline work could not perform an authoritative current CVE/NVD check and download was not GPG-verified. Exemption is risk acceptance, not a security certification; reassess on any update, new CVE/advisory information, build/feature change, or native-code review."
+
+[[exemptions.pango]]
+version = "0.22.9"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.pango-sys]]
+version = "0.22.11"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.parking]]
+version = "2.2.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.parking_lot]]
+version = "0.12.5"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.parking_lot_core]]
+version = "0.9.12"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.percent-encoding]]
+version = "2.3.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.phf]]
+version = "0.14.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.phf_codegen]]
+version = "0.14.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.phf_generator]]
+version = "0.14.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.phf_macros]]
+version = "0.14.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.phf_shared]]
+version = "0.14.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.pin-project-lite]]
+version = "0.2.19"
+criteria = "safe-to-deploy"
+notes = "Group B low-risk exemption decision (docs/VET_REVIEW.md, user-approved): declarative macro_rules pin projection; no proc-macro target, build script, FFI, audio, network or command code found in prior review. Version-specific exemption, not a security certification; reassess on version/feature change."
+
+[[exemptions.pipewire]]
+version = "0.10.1"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk High). Condition/residual risk: Residual FFI callback/pointer lifetime risk; only targeted inspection; local PipeWire daemon/system library trust; unused PipeWire APIs not reviewed. Reassessment/follow-up: No for pinned exemption with residual accepted; review new PipeWire API use before adopting it. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification."
+
+[[exemptions.pipewire-sys]]
+version = "0.10.1"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk High). Condition/residual risk: Residual generated-binding/system ABI risk and build-toolchain trust; generated output not audited. Reassessment/follow-up: No for exemption under system package management; re-review on system PipeWire/libclang/cross-compile changes. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification."
+
+[[exemptions.plist]]
+version = "1.11.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.png]]
+version = "0.18.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.poly1305]]
+version = "0.9.1"
+criteria = "safe-to-deploy"
+notes = "M2 crypto dependency review (docs/VET_M2_REVIEW.md): Approve with documented residual risk. 10 files/3,032 lines, 50 unsafe in runtime-dispatched AVX2/soft backends; targeted inspection only; not a full SIMD audit; reassess on version/feature/target change."
+
+[[exemptions.portable-atomic]]
+version = "1.15.0"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk High). Condition/residual risk: Conditional on 64-bit targets with native 64-bit atomics; if 32-bit/embedded targets are added, this crate becomes active and requires further investigation. Follow-up requirement FU-PORTABLE applies (section 3.1). Reassessment/follow-up: FU-PORTABLE (section 3.1): trigger = any target without native 64-bit atomics or cpal change/upgrade activating crate; target graph + active unsafe/asm audit + concurrency/target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification."
+
+[[exemptions.potential_utf]]
+version = "0.1.6"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.powerfmt]]
+version = "0.2.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.precomputed-hash]]
+version = "0.1.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.proc-macro-crate]]
+version = "3.5.0"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk Medium). Condition/residual risk: Conditional on Android remaining unsupported; build-time Cargo command/fs trust if target added. Reassessment/follow-up: FU-TARGET (section 3.1): reassess if Android target support is added; target graph + FFI/proc-macro/build review + target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification. Android is unsupported in v1; this exemption is not approval for Android targets (FU-TARGET)."
+
+[[exemptions.pulseaudio]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk High). Condition/residual risk: Residual trust in local PulseAudio daemon and environment-selected paths; parser has unbounded allocations/counts and a double-length mismatch check that can be abused by a malicious local socket peer; blocking handshake no socket timeout. Acceptable for local trusted-daemon threat model; hardening/upstream fix recommended. Reassessment/follow-up: No for exemption under local trusted-daemon model; yes/recommended follow-up: harden parser allocations/count bounds and handshake timeout, or isolate from untrusted local sockets. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification."
+
+[[exemptions.quick-xml]]
+version = "0.43.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.r-efi]]
+version = "5.3.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.r-efi]]
+version = "7.2.0"
+criteria = "safe-to-deploy"
+notes = "M2 crypto dependency review (docs/VET_M2_REVIEW.md): Conditional approval only while UEFI remains unsupported (absent Linux/Windows target graphs; pulled by getrandom only for UEFI). 68 files/9,775 lines, 356 unsafe/5 extern FFI declarations, not audited in depth; exemption is NOT approval for UEFI targets; reassess with target graph/FFI review/tests before enabling UEFI. Version-specific waiver, not a security certification."
+
+[[exemptions.raw-window-handle]]
+version = "0.6.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.redox_syscall]]
+version = "0.5.18"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.redox_users]]
+version = "0.5.3"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.reqwest]]
+version = "0.13.6"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.rubato]]
+version = "5.2.0"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve with documented residual risk (docs/VET_GROUP_C_REVIEW.md; risk High). Condition/residual risk: Residual: used polynomial interpolate unchecked-index path is tested but not formally proven; SIMD sinc/FFT/aligned-buffer unsafe paths are compiled but untested/unused. Follow-up requirement FU-RUBATO: do not enable `fft_resampler` or use sinc/AlignedBuf APIs without the review/tests in section 3.1. Reassessment/follow-up: FU-RUBATO (section 3.1): trigger = FFT/Sinc/sinc_interpolator/AlignedBuf use, config change beyond current poly Cubic path, or upgrade; feature-tree check, unsafe/SIMD audit + target tests required before supporting. This is a version-specific Cargo Vet exemption / documented risk acceptance, not a security certification."
+
+[[exemptions.rustc-hash]]
+version = "2.1.5"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve exemption (docs/VET_GROUP_C_REVIEW.md). Targeted evidence-based inspection only, not a full security audit; version-specific Cargo Vet exemption, not a security certification. Reassess on version, feature, code-path, or target change."
+
+[[exemptions.same-file]]
+version = "1.0.6"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.schemars]]
+version = "0.8.22"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.schemars_derive]]
+version = "0.8.22"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.scopeguard]]
+version = "1.2.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.selectors]]
+version = "0.41.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.serde]]
+version = "1.0.230"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.serde-untagged]]
+version = "0.1.9"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.serde_derive_internals]]
+version = "0.29.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.serde_json]]
+version = "1.0.157"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.serde_repr]]
+version = "0.1.21"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.serde_with]]
+version = "3.25.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.serde_with_macros]]
+version = "3.25.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.serialize-to-javascript]]
+version = "0.1.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.serialize-to-javascript-impl]]
+version = "0.1.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.servo_arc]]
+version = "0.5.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.sha2]]
+version = "0.11.3"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.signature]]
+version = "3.0.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.simd-adler32]]
+version = "0.3.10"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.simd_cesu8]]
+version = "1.2.1"
+criteria = "safe-to-deploy"
+notes = "Group B deferred review resolved: 7,181 lines/28 files; Android-only via jni/jni-macros and absent from Linux/Windows target graphs. All 31 unsafe occurrences in 5 files (word.rs unaligned reads, simd.rs chunk split/as_arrays, internal.rs unchecked indexing/from_utf8_unchecked after validation, lib.rs/mutf8.rs unchecked helpers) inspected with bounds/validation invariants; JNI boundary inspected (jni/src/strings/ffi_str.rs mutf8::encode into CString; jni-macros/src/str.rs MUTF-8 encoding). Dynamic property test passed: 1,112,064 scalar values round-tripped in CESU-8/MUTF-8 plus 200,000 random byte arrays across strict/lossy decoders. Not a full formal proof; residual parser/SIMD boundary risk accepted. Conditional on Android remaining unsupported in v1 (FU-TARGET): this exemption is not approval for Android targets; reassess with target graph/build/FFI tests before enabling Android."
+
+[[exemptions.siphasher]]
+version = "1.0.6"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.sirocco]]
+version = "0.4.3"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.socket2]]
+version = "0.6.7"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.soup3]]
+version = "0.9.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.soup3-sys]]
+version = "0.9.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.stable_deref_trait]]
+version = "1.2.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.static_vcruntime]]
+version = "3.0.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.string_cache]]
+version = "0.11.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.string_cache_codegen]]
+version = "0.11.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.strsim]]
+version = "0.11.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.subtle]]
+version = "2.6.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.swift-rs]]
+version = "1.0.9"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.sync_wrapper]]
+version = "1.0.3"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.synstructure]]
+version = "0.14.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.system-deps]]
+version = "7.0.8"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve exemption (docs/VET_GROUP_C_REVIEW.md). Targeted evidence-based inspection only, not a full security audit; version-specific Cargo Vet exemption, not a security certification. Reassess on version, feature, code-path, or target change."
+
+[[exemptions.system-deps]]
+version = "9.0.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tao]]
+version = "0.38.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tao-macros]]
+version = "0.1.4"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tauri]]
+version = "2.13.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tauri-build]]
+version = "2.8.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tauri-codegen]]
+version = "2.8.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tauri-macros]]
+version = "2.8.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tauri-runtime]]
+version = "2.13.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tauri-runtime-wry]]
+version = "2.14.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tauri-utils]]
+version = "2.11.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tauri-winres]]
+version = "0.3.7"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tendril]]
+version = "0.5.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.time]]
+version = "0.3.55"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.time-core]]
+version = "0.1.9"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.time-macros]]
+version = "0.2.32"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tinystr]]
+version = "0.8.5"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tokio-util]]
+version = "0.7.20"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tower]]
+version = "0.5.3"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tower-http]]
+version = "0.7.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tower-layer]]
+version = "0.3.3"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tower-service]]
+version = "0.3.3"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tracing]]
+version = "0.1.45"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tracing-core]]
+version = "0.1.37"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.tray-icon]]
+version = "0.27.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.try-lock]]
+version = "0.2.5"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.typeid]]
+version = "1.0.3"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.typenum]]
+version = "1.20.1"
+criteria = "safe-to-deploy"
+notes = "M2 crypto dependency review (docs/VET_M2_REVIEW.md): Approve exemption. 15 files/40,601 lines, 0 unsafe, no build/native/fs/net; type-level number/array support; version-specific waiver, not a security certification."
+
+[[exemptions.unicode-segmentation]]
+version = "1.14.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.universal-hash]]
+version = "0.6.1"
+criteria = "safe-to-deploy"
+notes = "M2 crypto dependency review (docs/VET_M2_REVIEW.md): Approve exemption. 1 file/157 lines, 0 unsafe, no build/native/fs/net; universal-hash traits; version-specific waiver, not a security certification."
+
+[[exemptions.url]]
+version = "2.5.9"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.urlpattern]]
+version = "0.6.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.utf8_iter]]
+version = "1.1.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.utf_types]]
+version = "1.0.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.uuid]]
+version = "1.30.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.version-compare]]
+version = "0.2.2"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve exemption (docs/VET_GROUP_C_REVIEW.md). Targeted evidence-based inspection only, not a full security audit; version-specific Cargo Vet exemption, not a security certification. Reassess on version, feature, code-path, or target change."
+
+[[exemptions.version_check]]
+version = "0.9.5"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.vswhom]]
+version = "0.1.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.vswhom-sys]]
+version = "0.1.3"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.walkdir]]
+version = "2.5.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.want]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.wasip2]]
+version = "1.0.4+wasi-0.2.12"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.wasm-bindgen-futures]]
+version = "0.4.81"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.wasm-streams]]
+version = "0.5.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.web-time]]
+version = "1.1.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.web_atoms]]
+version = "0.3.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.webkit2gtk]]
+version = "3.1.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.webkit2gtk-sys]]
+version = "3.1.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.webview2-com]]
+version = "0.39.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.webview2-com-macros]]
+version = "0.8.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.webview2-com-sys]]
+version = "0.39.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.winapi]]
+version = "0.3.9"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.winapi-i686-pc-windows-gnu]]
+version = "0.4.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.winapi-util]]
+version = "0.1.11"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.winapi-x86_64-pc-windows-gnu]]
+version = "0.4.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.window-vibrancy]]
+version = "0.8.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.windowfunctions]]
+version = "0.1.1"
+criteria = "safe-to-deploy"
+notes = "Group C review decision: Approve exemption (docs/VET_GROUP_C_REVIEW.md). Targeted evidence-based inspection only, not a full security audit; version-specific Cargo Vet exemption, not a security certification. Reassess on version, feature, code-path, or target change."
+
+[[exemptions.windows-sys]]
+version = "0.45.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.windows-targets]]
+version = "0.42.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.windows-version]]
+version = "0.1.7"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.windows_aarch64_gnullvm]]
+version = "0.42.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.windows_aarch64_msvc]]
+version = "0.42.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.windows_i686_gnu]]
+version = "0.42.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.windows_i686_msvc]]
+version = "0.42.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.windows_x86_64_gnu]]
+version = "0.42.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.windows_x86_64_gnullvm]]
+version = "0.42.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.windows_x86_64_msvc]]
+version = "0.42.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.winreg]]
+version = "0.56.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.wit-bindgen]]
+version = "0.57.1"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.writeable]]
+version = "0.6.4"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.wry]]
+version = "0.58.2"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.x11]]
+version = "2.21.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.x11-dl]]
+version = "2.21.0"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.yoke]]
+version = "0.8.4"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.yoke-derive]]
+version = "0.8.4"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.zerofrom]]
+version = "0.1.8"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.zerofrom-derive]]
+version = "0.1.8"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.zeroize]]
+version = "1.9.2"
+criteria = "safe-to-deploy"
+notes = "M2 crypto dependency review (docs/VET_M2_REVIEW.md): Approve with documented residual risk. 10 files/1,951 lines, 42 unsafe compiler barriers/asm memory-clearing helpers and tests; targeted inspection only; no build/native/fs/net; reassess on version/feature/target change."
+
+[[exemptions.zerotrie]]
+version = "0.2.5"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.zerovec]]
+version = "0.11.9"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.zerovec-derive]]
+version = "0.11.7"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.zlib-rs]]
+version = "0.6.10"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."
+
+[[exemptions.zmij]]
+version = "1.0.23"
+criteria = "safe-to-deploy"
+notes = "M4 Tauri dependency exemption explicitly approved by user (2026-12-30; instruction: exempt tauri). Version-specific waiver for the locked Tauri desktop dependency tree; not a security audit or certification. Reassess on version, feature, target, or code-path change."

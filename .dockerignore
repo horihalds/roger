@@ -1,0 +1,12 @@
+reference/
+.cargo/
+target/
+**/target/
+node_modules/
+**/node_modules/
+.env
+.git/
+.github/
+*.log
+docs/
+supply-chain/

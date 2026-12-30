@@ -1,0 +1,29 @@
+[package]
+name = "roger-desktop"
+version = "0.1.0"
+description = "roger desktop client"
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+name = "roger_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "roger"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "=2.8.1", features = [] }
+
+[dependencies]
+tauri = { version = "=2.13.1", features = [] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+ed25519-dalek = "=3.0.0"
+getrandom = "=0.4.4"
+voice-engine = { path = "../../../crates/voice-engine" }
+voice-protocol = { path = "../../../crates/voice-protocol" }
+
+[lints]
+workspace = true

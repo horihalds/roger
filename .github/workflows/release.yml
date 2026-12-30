@@ -1,0 +1,96 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.15.1"
+          cache: npm
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup default 1.100.1
+
+      - name: Verify tag matches desktop version
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          root_version=$(node -p "require('./package.json').version")
+          tauri_version=$(node -p "require('./apps/desktop/src-tauri/tauri.conf.json').version")
+          desktop_version=$(node -p "require('./apps/desktop/package.json').version")
+          cargo_version=$(grep -m1 '^version = ' apps/desktop/src-tauri/Cargo.toml | cut -d '"' -f2)
+          if [ "$version" != "$root_version" ] || [ "$version" != "$tauri_version" ] || [ "$version" != "$desktop_version" ] || [ "$version" != "$cargo_version" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package/tauri/cargo versions ($root_version / $desktop_version / $tauri_version / $cargo_version)" >&2
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Build Windows client
+        run: npm run build:windows --workspace @roger/desktop
+
+      - name: Generate changelog since previous release
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          previous=$(git tag --sort=-creatordate | grep -vx "$tag" | head -n 1 || true)
+          if [ -n "$previous" ]; then
+            range="${previous}..${tag}"
+            heading="## Changes since ${previous}"
+            compare="https://github.com/${GITHUB_REPOSITORY}/compare/${previous}...${tag}"
+          else
+            range="$tag"
+            heading="## Changes"
+            compare=""
+          fi
+          {
+            echo "$heading"
+            echo
+            git log --no-merges --pretty=format:'- %s (%h)' "$range"
+            echo
+            if [ -n "$compare" ]; then
+              echo
+              echo "[Full comparison]($compare)"
+            fi
+          } > release-notes.md
+          cat release-notes.md
+
+      - name: Publish GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          assets=()
+          while IFS= read -r file; do
+            [ -n "$file" ] && assets+=("$file")
+          done < <(find target apps/desktop/src-tauri/target -path '*/release/bundle/nsis/*.exe' -type f 2>/dev/null || true)
+          for file in target/release/roger.exe apps/desktop/src-tauri/target/release/roger.exe; do
+            [ -f "$file" ] && assets+=("$file")
+          done
+          if [ "${#assets[@]}" -eq 0 ]; then
+            echo "No Windows release assets found" >&2
+            find . -name '*.exe' | head -50 || true
+            exit 1
+          fi
+          gh release create "$tag" "${assets[@]}" \
+            --title "roger $tag" \
+            --notes-file release-notes.md

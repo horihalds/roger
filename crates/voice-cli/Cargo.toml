@@ -1,0 +1,15 @@
+[package]
+name = "voice-cli"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+voice-engine = { path = "../voice-engine" }
+voice-protocol = { path = "../voice-protocol" }
+
+[dev-dependencies]
+voice-server = { path = "../voice-server" }
